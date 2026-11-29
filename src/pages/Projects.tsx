@@ -615,6 +615,8 @@ const Projects = () => {
             screenshots={activeProjectData.screenshots}
             projectTitle={activeProjectData.title}
             liveUrl={activeProjectData.liveUrl}
+            githubUrl={activeProjectData.githubUrl}
+            technologies={activeProjectData.technologies}
             onClose={() => setActiveProject(null)}
           />
         )}
