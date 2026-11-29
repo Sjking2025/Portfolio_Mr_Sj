@@ -1,7 +1,8 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useTheme } from '@/contexts/ThemeContext';
 import { useDemo } from '@/contexts/DemoContext';
+import GridMotion from '@/components/GridMotion';
 import {
   ChevronLeft,
   ChevronRight,
@@ -49,6 +50,7 @@ const DemoCarousel: React.FC<DemoCarouselProps> = ({
     return () => setDemoActive(false);
   }, [setDemoActive]);
 
+  const [phase, setPhase] = useState<'intro' | 'carousel'>('intro');
   const [viewMode, setViewMode] = useState<'carousel' | 'grid'>('carousel');
   const [currentIndex, setCurrentIndex] = useState(0);
   const [direction, setDirection] = useState(0);
@@ -57,6 +59,19 @@ const DemoCarousel: React.FC<DemoCarouselProps> = ({
   const thumbStripRef = useRef<HTMLDivElement>(null);
 
   const total = screenshots.length;
+
+  const gridItems = useMemo(
+    () => screenshots.map((shot) => ({ src: shot.url, alt: shot.title })),
+    [screenshots]
+  );
+
+  useEffect(() => {
+    setPhase('intro');
+    const timer = window.setTimeout(() => {
+      setPhase('carousel');
+    }, 2000);
+    return () => window.clearTimeout(timer);
+  }, [screenshots]);
 
   const goToPrev = useCallback(() => {
     if (total <= 1) return;
@@ -79,20 +94,27 @@ const DemoCarousel: React.FC<DemoCarouselProps> = ({
   );
 
   useEffect(() => {
-    if (viewMode !== 'carousel' || !thumbStripRef.current) return;
+    if (phase !== 'carousel' || viewMode !== 'carousel' || !thumbStripRef.current) return;
     const activeBtn = thumbStripRef.current.children[currentIndex] as HTMLElement | undefined;
     activeBtn?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
-  }, [currentIndex, viewMode]);
+  }, [currentIndex, phase, viewMode]);
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         if (isZoomed) {
           setIsZoomed(false);
-        } else if (viewMode === 'grid') {
+        } else if (phase === 'carousel' && viewMode === 'grid') {
           setViewMode('carousel');
         } else {
           onClose();
+        }
+        return;
+      }
+      if (phase === 'intro') {
+        if (e.key === ' ' || e.key === 'Enter') {
+          e.preventDefault();
+          setPhase('carousel');
         }
         return;
       }
@@ -111,13 +133,13 @@ const DemoCarousel: React.FC<DemoCarouselProps> = ({
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [goToPrev, goToNext, onClose, viewMode, isZoomed]);
+  }, [goToPrev, goToNext, onClose, phase, viewMode, isZoomed]);
 
   useEffect(() => {
-    if (viewMode !== 'carousel' || !isAutoPlay || isZoomed) return;
+    if (phase !== 'carousel' || viewMode !== 'carousel' || !isAutoPlay || isZoomed) return;
     const interval = setInterval(goToNext, 3500);
     return () => clearInterval(interval);
-  }, [goToNext, viewMode, isAutoPlay, isZoomed]);
+  }, [goToNext, phase, viewMode, isAutoPlay, isZoomed]);
 
   const hexToRgba = (hex: string, alpha: number) => {
     const r = parseInt(hex.slice(1, 3), 16);
@@ -208,66 +230,79 @@ const DemoCarousel: React.FC<DemoCarouselProps> = ({
         </div>
 
         <div className="flex items-center gap-2 shrink-0">
-          {/* Stage vs All Grid Switcher */}
-          <div
-            role="tablist"
-            aria-label="Gallery view mode"
-            className="inline-flex items-center p-0.5 rounded-xl border border-white/10 bg-white/[0.04]"
-          >
+          {phase === 'intro' ? (
             <button
               type="button"
-              role="tab"
-              aria-selected={viewMode === 'carousel'}
-              onClick={() => setViewMode('carousel')}
-              className={`relative px-2.5 py-1 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer ${
-                viewMode === 'carousel' ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
-              }`}
+              onClick={() => setPhase('carousel')}
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-white/15 bg-white/[0.06] text-xs font-medium text-white hover:bg-white/15 transition-colors cursor-pointer"
             >
-              {viewMode === 'carousel' && (
-                <motion.span
-                  layoutId="gallery-view-pill"
-                  transition={{ type: 'spring', stiffness: 450, damping: 32 }}
-                  className="absolute inset-0 rounded-lg bg-primary -z-10"
-                />
-              )}
-              <Images className="w-3.5 h-3.5" aria-hidden="true" />
-              <span className="hidden sm:inline">Stage</span>
+              <span>Skip Intro</span>
+              <ChevronRight className="w-3.5 h-3.5" aria-hidden="true" />
             </button>
-            <button
-              type="button"
-              role="tab"
-              aria-selected={viewMode === 'grid'}
-              onClick={() => setViewMode('grid')}
-              className={`relative px-2.5 py-1 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer ${
-                viewMode === 'grid' ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
-              }`}
-            >
-              {viewMode === 'grid' && (
-                <motion.span
-                  layoutId="gallery-view-pill"
-                  transition={{ type: 'spring', stiffness: 450, damping: 32 }}
-                  className="absolute inset-0 rounded-lg bg-primary -z-10"
-                />
-              )}
-              <Grid2x2 className="w-3.5 h-3.5" aria-hidden="true" />
-              <span className="hidden sm:inline">Grid ({total})</span>
-            </button>
-          </div>
+          ) : (
+            <>
+              {/* Stage vs All Grid Switcher */}
+              <div
+                role="tablist"
+                aria-label="Gallery view mode"
+                className="inline-flex items-center p-0.5 rounded-xl border border-white/10 bg-white/[0.04]"
+              >
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={viewMode === 'carousel'}
+                  onClick={() => setViewMode('carousel')}
+                  className={`relative px-2.5 py-1 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer ${
+                    viewMode === 'carousel' ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  {viewMode === 'carousel' && (
+                    <motion.span
+                      layoutId="gallery-view-pill"
+                      transition={{ type: 'spring', stiffness: 450, damping: 32 }}
+                      className="absolute inset-0 rounded-lg bg-primary -z-10"
+                    />
+                  )}
+                  <Images className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span className="hidden sm:inline">Stage</span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={viewMode === 'grid'}
+                  onClick={() => setViewMode('grid')}
+                  className={`relative px-2.5 py-1 rounded-lg text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer ${
+                    viewMode === 'grid' ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground'
+                  }`}
+                >
+                  {viewMode === 'grid' && (
+                    <motion.span
+                      layoutId="gallery-view-pill"
+                      transition={{ type: 'spring', stiffness: 450, damping: 32 }}
+                      className="absolute inset-0 rounded-lg bg-primary -z-10"
+                    />
+                  )}
+                  <Grid2x2 className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span className="hidden sm:inline">Grid ({total})</span>
+                </button>
+              </div>
 
-          {viewMode === 'carousel' && (
-            <button
-              type="button"
-              onClick={() => setIsAutoPlay((prev) => !prev)}
-              aria-label={isAutoPlay ? 'Pause slideshow' : 'Play slideshow'}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-medium transition-colors cursor-pointer ${
-                isAutoPlay
-                  ? 'border-primary/50 bg-primary/15 text-primary'
-                  : 'border-white/10 bg-white/[0.04] text-muted-foreground hover:text-foreground hover:bg-white/10'
-              }`}
-            >
-              {isAutoPlay ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
-              <span className="hidden md:inline">{isAutoPlay ? 'Pause' : 'Play'}</span>
-            </button>
+              {viewMode === 'carousel' && (
+                <button
+                  type="button"
+                  onClick={() => setIsAutoPlay((prev) => !prev)}
+                  aria-label={isAutoPlay ? 'Pause slideshow' : 'Play slideshow'}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border text-xs font-medium transition-colors cursor-pointer ${
+                    isAutoPlay
+                      ? 'border-primary/50 bg-primary/15 text-primary'
+                      : 'border-white/10 bg-white/[0.04] text-muted-foreground hover:text-foreground hover:bg-white/10'
+                  }`}
+                >
+                  {isAutoPlay ? <Pause className="w-3.5 h-3.5" /> : <Play className="w-3.5 h-3.5" />}
+                  <span className="hidden md:inline">{isAutoPlay ? 'Pause' : 'Play'}</span>
+                </button>
+              )}
+            </>
           )}
 
           {githubUrl && (
@@ -305,8 +340,75 @@ const DemoCarousel: React.FC<DemoCarouselProps> = ({
         </div>
       </header>
 
-      {/* ================= MAX-VIEWPORT STAGE MODE ================= */}
-      {viewMode === 'carousel' ? (
+      <AnimatePresence mode="wait">
+        {phase === 'intro' ? (
+          <motion.div
+            key="grid-intro"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0, scale: 1.03 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            onClick={() => setPhase('carousel')}
+            role="button"
+            tabIndex={0}
+            aria-label={`Previewing ${projectTitle} screens, click to enter demo`}
+            className="relative z-10 flex-1 min-h-0 overflow-hidden cursor-pointer select-none"
+          >
+            <GridMotion
+              items={gridItems}
+              rows={4}
+              aspectRatio={1.55}
+              gap={16}
+              radius={14}
+              angle={-10}
+              tilt={8}
+              speed={44}
+              direction="alternate"
+              parallax={0.6}
+              spotlight={0.75}
+              dim={0.22}
+              fade={0.55}
+              theme="dark"
+              tileColor="#0b101d"
+              className="w-full h-full"
+            />
+
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-6 text-center"
+              style={{
+                background:
+                  'radial-gradient(circle at center, rgba(5, 8, 17, 0.72) 0%, rgba(5, 8, 17, 0.34) 55%, transparent 100%)',
+              }}
+            >
+              <motion.div
+                initial={{ opacity: 0, y: 12, scale: 0.96 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+                className="px-6 py-4 rounded-2xl border border-white/15 bg-[#050811]/80 backdrop-blur-xl shadow-2xl max-w-lg"
+              >
+                <span className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full border border-white/10 bg-white/[0.06] text-[11px] font-mono uppercase tracking-[0.18em] text-primary mb-2">
+                  {total} Interactive Screens
+                </span>
+                <h3 className="text-2xl sm:text-3xl font-bold font-display tracking-tight text-white">
+                  {projectTitle}
+                </h3>
+                <p className="mt-1.5 text-xs text-muted-foreground">
+                  Launching demo stage &mdash; click anywhere to enter immediately
+                </p>
+              </motion.div>
+            </div>
+          </motion.div>
+        ) : (
+          <motion.div
+            key="gallery-stage"
+            initial={{ opacity: 0, scale: 0.985 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+            className="relative z-10 flex-1 flex flex-col min-h-0"
+          >
+            {/* ================= MAX-VIEWPORT STAGE MODE ================= */}
+            {viewMode === 'carousel' ? (
         <div className="relative z-10 flex-1 flex flex-col min-h-0 px-3 sm:px-6 pt-3 pb-3 gap-2.5">
           {/* Primary Viewport (fills maximum available space cleanly) */}
           <div className="relative flex-1 min-h-0 w-full max-w-[1440px] mx-auto flex items-center justify-center gap-2 sm:gap-3">
@@ -520,6 +622,9 @@ const DemoCarousel: React.FC<DemoCarouselProps> = ({
           </div>
         </div>
       )}
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* ================= FULLSCREEN ZOOM LIGHTBOX ================= */}
       <AnimatePresence>
