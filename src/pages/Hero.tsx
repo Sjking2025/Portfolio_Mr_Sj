@@ -184,32 +184,73 @@ const Hero = () => {
             </div>
           </motion.div>
 
-          {/* Right column - Framed 3D Creative Studio Viewport */}
+          {/* Right column - Framed 3D Creative Studio Viewport with Portrait */}
           <motion.div
             initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.45, delay: 0.1 }}
             className="lg:col-span-5"
           >
-            <SpotlightCard className="p-2 surface-elevated">
-              <div className="relative h-[340px] sm:h-[420px] lg:h-[460px] rounded-[20px] overflow-hidden bg-background/50 border border-white/[0.06]">
-                {/* Ambient glow */}
+            <SpotlightCard className="p-2.5 surface-elevated">
+              <div
+                className="relative h-[380px] sm:h-[440px] lg:h-[480px] rounded-[20px] overflow-hidden bg-background/60 border border-white/[0.08] flex items-center justify-center"
+                style={{ perspective: '1000px' }}
+              >
+                {/* Ambient radial halo */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-radial from-primary/20 via-transparent to-transparent pointer-events-none"
+                  className="absolute inset-0 bg-gradient-radial from-primary/25 via-transparent to-transparent pointer-events-none"
                 />
-                <ThreeScene className="relative z-10" />
 
-                {/* Top Viewport Metadata */}
-                <div className="pointer-events-none absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between text-[11px] font-mono text-muted-foreground">
+                {/* Interactive 3D WebGL Orbiting Scene behind/around portrait */}
+                <ThreeScene className="absolute inset-0 z-0 opacity-85" />
+
+                {/* Top Viewport Telemetry */}
+                <div className="pointer-events-none absolute top-3.5 left-3.5 right-3.5 z-20 flex items-center justify-between text-[11px] font-mono text-muted-foreground">
                   <span className="inline-flex items-center gap-1.5 rounded-lg bg-background/75 backdrop-blur-md border border-white/10 px-2.5 py-1">
                     <Terminal className="w-3 h-3 text-primary" aria-hidden="true" />
-                    <span>THREE.JS // INTERACTIVE</span>
+                    <span>3D // STUDIO</span>
                   </span>
                   <span className="rounded-lg bg-background/75 backdrop-blur-md border border-white/10 px-2.5 py-1 text-emerald-400">
                     DRAG TO ORBIT
                   </span>
                 </div>
+
+                {/* Centered 3D Portrait Card */}
+                <motion.div
+                  whileHover={{ rotateY: 6, rotateX: -4, scale: 1.03 }}
+                  transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+                  className="relative z-10 w-52 sm:w-60 aspect-[4/5] rounded-2xl overflow-hidden border border-white/25 bg-background/40 shadow-[0_24px_60px_-15px_rgba(0,0,0,0.85)]"
+                  style={{ transformStyle: 'preserve-3d' }}
+                >
+                  {/* Subtle primary rim glow */}
+                  <div
+                    aria-hidden="true"
+                    className="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-primary/30 via-transparent to-cyber-blue/30 blur-md -z-10"
+                  />
+
+                  <img
+                    src="/profile.jpg"
+                    alt="Sanjay R — Full-Stack Developer"
+                    className="w-full h-full object-cover object-top scale-[1.06]"
+                  />
+
+                  {/* Bottom Scrim & Identity Tag */}
+                  <div className="absolute inset-x-0 bottom-0 p-3.5 bg-gradient-to-t from-background/95 via-background/70 to-transparent">
+                    <div className="flex items-center justify-between gap-2">
+                      <div>
+                        <p className="font-display text-sm font-bold text-white leading-tight">
+                          Sanjay R
+                        </p>
+                        <p className="text-[11px] text-white/75">Full-Stack Engineer</p>
+                      </div>
+                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 border border-emerald-500/40 px-2 py-0.5 text-[10px] font-mono text-emerald-300">
+                        <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+                        IST
+                      </span>
+                    </div>
+                  </div>
+                </motion.div>
               </div>
             </SpotlightCard>
           </motion.div>
