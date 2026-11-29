@@ -30,80 +30,84 @@ const Navigation: React.FC<NavigationProps> = ({ onOpenCommandPalette }) => {
 
   return (
     <>
-      {/* Desktop Floating Pill Dock */}
-      <motion.header
-        initial={{ y: -40, opacity: 0 }}
-        animate={{ y: 0, opacity: 1 }}
-        transition={{ duration: 0.35, ease: 'easeOut' }}
-        className="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden md:block w-[calc(100%-2rem)] max-w-5xl"
-      >
-        <nav
-          aria-label="Primary navigation"
-          className="surface-elevated rounded-2xl px-4 py-2.5 flex items-center justify-between gap-4"
+      {/* Desktop Floating Pill Dock (Flex-centered wrapper immune to Framer Motion transform override) */}
+      <div className="fixed top-4 inset-x-0 z-50 hidden md:flex justify-center px-4 pointer-events-none">
+        <motion.header
+          initial={{ y: -24, opacity: 0 }}
+          animate={{ y: 0, opacity: 1 }}
+          transition={{ duration: 0.3, ease: 'easeOut' }}
+          className="pointer-events-auto w-full max-w-5xl"
         >
-          {/* Brand Monogram */}
-          <button
-            type="button"
-            onClick={() => handleNavigation('/')}
-            aria-label="Sanjay R Portfolio Home"
-            className="flex items-center gap-2.5 px-2 py-1 rounded-xl hover:bg-white/5 transition-colors cursor-pointer shrink-0"
+          <nav
+            aria-label="Primary navigation"
+            className="surface-elevated rounded-2xl px-4 py-2 grid grid-cols-[auto_1fr_auto] items-center gap-3"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/15 border border-primary/30 font-display text-sm font-bold text-primary">
-              SR
-            </span>
-            <span className="font-display text-sm font-bold tracking-tight text-foreground hidden lg:inline">
-              Sanjay<span className="text-primary">.</span>
-            </span>
-          </button>
-
-          {/* Nav Links with Sliding Active Pill */}
-          <div className="flex items-center gap-1">
-            {navItems.map((item) => {
-              const Icon = item.icon;
-              const isActive = location.pathname === item.path;
-              return (
-                <button
-                  key={item.path}
-                  type="button"
-                  onClick={() => handleNavigation(item.path)}
-                  aria-current={isActive ? 'page' : undefined}
-                  className={`relative px-3.5 py-2 rounded-xl text-sm font-medium transition-colors duration-200 flex items-center gap-1.5 cursor-pointer ${
-                    isActive
-                      ? 'text-primary-foreground'
-                      : 'text-muted-foreground hover:text-foreground hover:bg-white/[0.06]'
-                  }`}
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="nav-active-pill"
-                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
-                      className="absolute inset-0 rounded-xl bg-primary shadow-md shadow-primary/25 -z-10"
-                    />
-                  )}
-                  <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
-                  <span>{item.name}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Command Palette Trigger */}
-          {onOpenCommandPalette && (
+            {/* Brand Monogram */}
             <button
               type="button"
-              onClick={onOpenCommandPalette}
-              aria-label="Open quick search command palette"
-              className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-xs text-muted-foreground hover:text-foreground hover:border-white/20 hover:bg-white/[0.08] transition-all cursor-pointer shrink-0"
+              onClick={() => handleNavigation('/')}
+              aria-label="Sanjay R Portfolio Home"
+              className="flex items-center gap-2.5 px-2 py-1 rounded-xl hover:bg-white/5 transition-colors cursor-pointer shrink-0 justify-self-start"
             >
-              <Search className="w-3.5 h-3.5" aria-hidden="true" />
-              <span className="hidden lg:inline">Quick Jump</span>
-              <kbd className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-foreground">
-                ⌘K
-              </kbd>
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/15 border border-primary/30 font-serif italic text-sm font-semibold text-primary">
+                SR
+              </span>
+              <span className="font-serif text-base font-medium tracking-tight text-foreground hidden lg:inline">
+                Sanjay<span className="text-primary">.</span>
+              </span>
             </button>
-          )}
-        </nav>
-      </motion.header>
+
+            {/* Centered Nav Links with Sliding Active Pill */}
+            <div className="flex items-center justify-center gap-0.5 lg:gap-1 justify-self-center">
+              {navItems.map((item) => {
+                const Icon = item.icon;
+                const isActive = location.pathname === item.path;
+                return (
+                  <button
+                    key={item.path}
+                    type="button"
+                    onClick={() => handleNavigation(item.path)}
+                    aria-current={isActive ? 'page' : undefined}
+                    className={`relative px-3 py-2 rounded-xl text-[13px] lg:text-sm font-medium transition-colors duration-200 flex items-center gap-1.5 cursor-pointer whitespace-nowrap ${
+                      isActive
+                        ? 'text-primary-foreground'
+                        : 'text-muted-foreground hover:text-foreground hover:bg-white/[0.06]'
+                    }`}
+                  >
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-active-pill"
+                        transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                        className="absolute inset-0 rounded-xl bg-primary shadow-md shadow-primary/25 -z-10"
+                      />
+                    )}
+                    <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span>{item.name}</span>
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Command Palette Trigger */}
+            <div className="justify-self-end">
+              {onOpenCommandPalette && (
+                <button
+                  type="button"
+                  onClick={onOpenCommandPalette}
+                  aria-label="Open quick search command palette"
+                  className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-xs text-muted-foreground hover:text-foreground hover:border-white/20 hover:bg-white/[0.08] transition-all cursor-pointer shrink-0"
+                >
+                  <Search className="w-3.5 h-3.5" aria-hidden="true" />
+                  <span className="hidden lg:inline">Search</span>
+                  <kbd className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-foreground">
+                    ⌘K
+                  </kbd>
+                </button>
+              )}
+            </div>
+          </nav>
+        </motion.header>
+      </div>
 
       {/* Mobile Navigation Header */}
       <header className="fixed top-3 left-3 right-3 z-50 md:hidden">
@@ -114,10 +118,10 @@ const Navigation: React.FC<NavigationProps> = ({ onOpenCommandPalette }) => {
             aria-label="Sanjay R Portfolio Home"
             className="flex items-center gap-2.5 min-h-[44px] cursor-pointer"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/15 border border-primary/30 font-display text-sm font-bold text-primary">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/15 border border-primary/30 font-serif italic text-sm font-semibold text-primary">
               SR
             </span>
-            <span className="font-display text-base font-bold tracking-tight">
+            <span className="font-serif text-base font-medium tracking-tight">
               Sanjay<span className="text-primary">.</span>
             </span>
           </button>

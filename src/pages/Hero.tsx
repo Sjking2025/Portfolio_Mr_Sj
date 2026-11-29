@@ -88,18 +88,22 @@ const Hero = () => {
               <span className="font-mono text-primary">Chennai, IN</span>
             </div>
 
-            {/* Display Headline */}
+            {/* Display Headline (Editorial Serif + Italic Luxury Contrast) */}
             <div className="space-y-4">
-              <h1 className="text-4xl sm:text-6xl lg:text-[4.25rem] font-bold tracking-tight leading-[1.05]">
-                <span className="block text-foreground">Hi, I&apos;m</span>
-                <span className="block gradient-text">Sanjay R.</span>
+              <h1 className="font-serif text-5xl sm:text-6xl lg:text-[4.5rem] font-medium tracking-[-0.025em] leading-[1.04]">
+                <span className="block text-foreground/85 font-normal italic text-3xl sm:text-4xl lg:text-[2.75rem] mb-1.5">
+                  Hello, I&apos;m
+                </span>
+                <span className="block gradient-text font-semibold pr-2">
+                  Sanjay R.
+                </span>
               </h1>
-              <p className="text-xl sm:text-2xl font-medium text-foreground/90 font-display">
+              <p className="text-lg sm:text-xl font-medium text-foreground/90 font-sans tracking-tight">
                 Full-Stack Developer &amp; Creative Technologist
               </p>
-              <p className="text-base sm:text-lg text-muted-foreground max-w-[58ch] leading-relaxed">
-                I design and engineer resilient, fast web products — blending full-stack architecture,
-                real-time interactivity, and crisp interface craft.
+              <p className="text-base text-muted-foreground max-w-[56ch] leading-[1.7]">
+                I craft refined, resilient digital products — pairing scalable full-stack architecture
+                and real-time engineering with editorial interface elegance.
               </p>
             </div>
 

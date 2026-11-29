@@ -67,8 +67,13 @@ All colors MUST be HSL.
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
 
-  h1, h2, h3, h4, h5, h6 {
-    @apply font-display tracking-tight;
+  h1, h2 {
+    @apply font-serif font-medium tracking-[-0.02em];
+    text-wrap: balance;
+  }
+
+  h3, h4, h5, h6 {
+    @apply font-sans font-semibold tracking-tight;
     text-wrap: balance;
   }
 
