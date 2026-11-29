@@ -49,10 +49,10 @@ const Navigation: React.FC<NavigationProps> = ({ onOpenCommandPalette }) => {
               aria-label="Sanjay R Portfolio Home"
               className="flex items-center gap-2.5 px-2 py-1 rounded-xl hover:bg-white/5 transition-colors cursor-pointer shrink-0 justify-self-start"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/15 border border-primary/30 font-serif italic text-sm font-semibold text-primary">
+              <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/15 border border-primary/30 font-display text-sm font-bold text-primary">
                 SR
               </span>
-              <span className="font-serif text-base font-medium tracking-tight text-foreground hidden lg:inline">
+              <span className="font-display text-base font-semibold tracking-tight text-foreground hidden lg:inline">
                 Sanjay<span className="text-primary">.</span>
               </span>
             </button>
@@ -118,10 +118,10 @@ const Navigation: React.FC<NavigationProps> = ({ onOpenCommandPalette }) => {
             aria-label="Sanjay R Portfolio Home"
             className="flex items-center gap-2.5 min-h-[44px] cursor-pointer"
           >
-            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/15 border border-primary/30 font-serif italic text-sm font-semibold text-primary">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/15 border border-primary/30 font-display text-sm font-bold text-primary">
               SR
             </span>
-            <span className="font-serif text-base font-medium tracking-tight">
+            <span className="font-display text-base font-semibold tracking-tight">
               Sanjay<span className="text-primary">.</span>
             </span>
           </button>

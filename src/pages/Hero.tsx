@@ -88,22 +88,22 @@ const Hero = () => {
               <span className="font-mono text-primary">Chennai, IN</span>
             </div>
 
-            {/* Display Headline (Editorial Serif + Italic Luxury Contrast) */}
+            {/* Display Headline (Architectural Geometric Outfit + Plus Jakarta Sans) */}
             <div className="space-y-4">
-              <h1 className="font-serif text-5xl sm:text-6xl lg:text-[4.5rem] font-medium tracking-[-0.025em] leading-[1.04]">
-                <span className="block text-foreground/85 font-normal italic text-3xl sm:text-4xl lg:text-[2.75rem] mb-1.5">
-                  Hello, I&apos;m
+              <h1 className="font-display tracking-[-0.035em] leading-[1.02]">
+                <span className="block text-foreground/75 font-medium text-2xl sm:text-3xl lg:text-4xl tracking-[-0.02em] mb-2">
+                  Hi, I&apos;m
                 </span>
-                <span className="block gradient-text font-semibold pr-2">
+                <span className="block text-5xl sm:text-6xl lg:text-[4.5rem] font-bold gradient-text pr-2">
                   Sanjay R.
                 </span>
               </h1>
-              <p className="text-lg sm:text-xl font-medium text-foreground/90 font-sans tracking-tight">
+              <p className="text-lg sm:text-xl font-medium text-foreground/90 font-display tracking-tight">
                 Full-Stack Developer &amp; Creative Technologist
               </p>
               <p className="text-base text-muted-foreground max-w-[56ch] leading-[1.7]">
-                I craft refined, resilient digital products — pairing scalable full-stack architecture
-                and real-time engineering with editorial interface elegance.
+                I design and engineer resilient, high-performance web products — pairing scalable
+                full-stack architecture and real-time interactivity with refined interface craft.
               </p>
             </div>
 

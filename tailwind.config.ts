@@ -20,9 +20,8 @@ export default {
 		},
 		extend: {
 			fontFamily: {
-				sans: ['Plus Jakarta Sans', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
-				serif: ['Playfair Display', 'Georgia', 'serif'],
-				display: ['Playfair Display', 'Georgia', 'serif'],
+				sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif'],
+				display: ['Outfit', 'Plus Jakarta Sans', 'system-ui', 'sans-serif'],
 				mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
 			},
 			colors: {
