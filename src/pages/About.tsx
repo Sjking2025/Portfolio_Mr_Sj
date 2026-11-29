@@ -13,21 +13,25 @@ const About = () => {
       title: 'Full-Stack Architecture',
       description: 'End-to-end engineering with React, TypeScript, Node.js, Spring Boot, and PostgreSQL.',
       icon: Rocket,
+      color: 'purple' as const,
     },
     {
       title: 'Real-Time & AI Systems',
       description: 'Building sub-millisecond Socket.IO arenas, NLP chatbots, and AI roadmap analyzers.',
       icon: Cpu,
+      color: 'blue' as const,
     },
     {
       title: 'Team Leadership',
       description: 'Led cross-functional engineering squads of 5+ developers from blueprint to deployment.',
       icon: Users,
+      color: 'teal' as const,
     },
     {
       title: 'UI/UX Craftsmanship',
       description: 'Obsessed with 60fps micro-interactions, accessible contrast, and clean visual systems.',
       icon: Sparkles,
+      color: 'pink' as const,
     },
   ];
 
@@ -155,35 +159,29 @@ const About = () => {
             <h3 className="text-3xl font-bold tracking-tight">Core Engineering Pillars</h3>
           </div>
 
-          <div className="py-2">
-            <GlassIcons
-              size={64}
-              gap={48}
-              columns={4}
-              labels="always"
-              plate="tilt"
-              hover="lift"
-              items={[
-                { icon: <Rocket />, color: 'purple', label: 'Architecture' },
-                { icon: <Cpu />, color: 'blue', label: 'Real-Time & AI' },
-                { icon: <Users />, color: 'teal', label: 'Leadership' },
-                { icon: <Sparkles />, color: 'pink', label: 'UI/UX Craft' },
-              ]}
-            />
-          </div>
-
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {achievements.map((achievement) => {
               const Icon = achievement.icon;
               return (
-                <SpotlightCard key={achievement.title} className="p-6 space-y-4">
-                  <div className="w-11 h-11 rounded-2xl bg-primary/15 border border-primary/25 flex items-center justify-center text-primary">
-                    <Icon className="w-5 h-5" aria-hidden="true" />
+                <SpotlightCard key={achievement.title} className="p-6 space-y-5">
+                  <div className="pt-1 pl-1">
+                    <GlassIcons
+                      size={48}
+                      gap={0}
+                      columns={1}
+                      labels="none"
+                      plate="tilt"
+                      hover="lift"
+                      className="!m-0 shrink-0"
+                      items={[{ icon: <Icon />, color: achievement.color, label: achievement.title }]}
+                    />
                   </div>
-                  <h4 className="text-lg font-bold">{achievement.title}</h4>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {achievement.description}
-                  </p>
+                  <div className="space-y-2">
+                    <h4 className="text-lg font-bold">{achievement.title}</h4>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {achievement.description}
+                    </p>
+                  </div>
                 </SpotlightCard>
               );
             })}

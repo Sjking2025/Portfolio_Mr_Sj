@@ -117,6 +117,7 @@ const Contact = () => {
   const contactMethods = [
     {
       icon: Mail,
+      glassColor: 'purple' as const,
       title: 'Email',
       value: 'sanjayias91@gmail.com',
       description: 'Send me an email anytime',
@@ -124,6 +125,7 @@ const Contact = () => {
     },
     {
       icon: Phone,
+      glassColor: 'teal' as const,
       title: 'Phone',
       value: '+91 6383824086',
       description: 'Call during business hours (IST)',
@@ -131,6 +133,7 @@ const Contact = () => {
     },
     {
       icon: MapPin,
+      glassColor: 'orange' as const,
       title: 'Location',
       value: 'Chennai, Tamil Nadu',
       description: 'Available for remote & local roles',
@@ -309,8 +312,17 @@ const Contact = () => {
             {/* Highlighted Live IST Clock */}
             <SpotlightCard className="p-5 surface-elevated border-primary/30">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 rounded-2xl bg-primary/15 border border-primary/30 flex items-center justify-center text-primary shrink-0">
-                  <Clock className="w-6 h-6" aria-hidden="true" />
+                <div className="pl-1 pt-1 shrink-0">
+                  <GlassIcons
+                    size={44}
+                    gap={0}
+                    columns={1}
+                    labels="none"
+                    plate="tilt"
+                    hover="lift"
+                    className="!m-0 shrink-0"
+                    items={[{ icon: <Clock />, color: 'green', label: 'Local Time' }]}
+                  />
                 </div>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-center gap-2">
@@ -338,8 +350,17 @@ const Contact = () => {
                 <SpotlightCard key={method.title} className="p-5">
                   <div className="flex items-center justify-between gap-4">
                     <div className="flex items-center gap-4 min-w-0">
-                      <div className="w-11 h-11 rounded-2xl bg-white/[0.06] border border-white/10 flex items-center justify-center text-primary shrink-0">
-                        <Icon className="w-5 h-5" aria-hidden="true" />
+                      <div className="pl-1 pt-1 shrink-0">
+                        <GlassIcons
+                          size={44}
+                          gap={0}
+                          columns={1}
+                          labels="none"
+                          plate="tilt"
+                          hover="lift"
+                          className="!m-0 shrink-0"
+                          items={[{ icon: <Icon />, color: method.glassColor, label: method.title }]}
+                        />
                       </div>
                       <div className="min-w-0">
                         <h3 className="text-xs font-mono uppercase tracking-wider text-muted-foreground">

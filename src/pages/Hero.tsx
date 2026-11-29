@@ -10,12 +10,8 @@ import {
   ExternalLink,
   Eye,
   FileDown,
-  Github,
   Handshake,
   Layers,
-  Linkedin,
-  Mail,
-  Rocket,
   Sparkles,
   Terminal,
   Zap,
@@ -55,16 +51,19 @@ const Hero = () => {
   const capabilities = [
     {
       icon: Layers,
+      color: 'purple' as const,
       title: 'Full-Stack Architecture',
       description: 'End-to-end systems built with React, TypeScript, Node.js, Spring Boot, and PostgreSQL.',
     },
     {
       icon: Zap,
+      color: 'teal' as const,
       title: 'Real-Time & AI Systems',
       description: 'Sub-millisecond WebSocket apps, intelligent parsers, and automated workflow engines.',
     },
     {
       icon: Sparkles,
+      color: 'pink' as const,
       title: 'Design Engineering',
       description: 'Accessible, tactile interfaces with cohesive design tokens, micro-interactions, and 60fps polish.',
     },
@@ -357,78 +356,27 @@ const Hero = () => {
             {capabilities.map((cap) => {
               const Icon = cap.icon;
               return (
-                <SpotlightCard key={cap.title} className="p-6 space-y-4">
-                  <div className="w-11 h-11 rounded-2xl bg-primary/15 border border-primary/25 flex items-center justify-center text-primary">
-                    <Icon className="w-5 h-5" aria-hidden="true" />
+                <SpotlightCard key={cap.title} className="p-6 sm:p-7 space-y-5">
+                  <div className="pt-1 pl-1">
+                    <GlassIcons
+                      size={48}
+                      gap={0}
+                      columns={1}
+                      labels="none"
+                      plate="tilt"
+                      hover="lift"
+                      className="!m-0 shrink-0"
+                      items={[{ icon: <Icon />, color: cap.color, label: cap.title }]}
+                    />
                   </div>
-                  <h3 className="text-lg font-bold">{cap.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{cap.description}</p>
+                  <div className="space-y-2">
+                    <h3 className="text-lg font-bold">{cap.title}</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed">{cap.description}</p>
+                  </div>
                 </SpotlightCard>
               );
             })}
           </div>
-        </section>
-
-        {/* ================= GLASS ICONS QUICK LAUNCHPAD ================= */}
-        <section aria-label="Quick Launch Dock" className="space-y-6">
-          <SpotlightCard className="p-8 sm:p-10 text-center space-y-8">
-            <div className="space-y-2">
-              <p className="text-xs font-mono uppercase tracking-widest text-primary">Quick Launch</p>
-              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">Explore &amp; Connect</h2>
-            </div>
-
-            <div className="py-2">
-              <GlassIcons
-                size={66}
-                gap={44}
-                columns={6}
-                labels="always"
-                plate="tilt"
-                hover="lift"
-                items={[
-                  {
-                    icon: <Rocket />,
-                    color: 'purple',
-                    label: 'Projects',
-                    onClick: () => navigate('/projects'),
-                  },
-                  {
-                    icon: <Zap />,
-                    color: 'teal',
-                    label: 'Skills',
-                    onClick: () => navigate('/skills'),
-                  },
-                  {
-                    icon: <Github />,
-                    color: 'graphite',
-                    label: 'GitHub',
-                    href: 'https://github.com/Sjking2025/',
-                    target: '_blank',
-                  },
-                  {
-                    icon: <Linkedin />,
-                    color: 'blue',
-                    label: 'LinkedIn',
-                    href: 'https://www.linkedin.com/in/sanjayr005/',
-                    target: '_blank',
-                  },
-                  {
-                    icon: <FileDown />,
-                    color: 'orange',
-                    label: 'Resume',
-                    href: '/resume.pdf',
-                    target: '_blank',
-                  },
-                  {
-                    icon: <Mail />,
-                    color: 'green',
-                    label: 'Contact',
-                    onClick: () => navigate('/contact'),
-                  },
-                ]}
-              />
-            </div>
-          </SpotlightCard>
         </section>
       </div>
     </div>

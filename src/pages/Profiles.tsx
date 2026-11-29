@@ -25,6 +25,7 @@ const Profiles = () => {
       icon: Github,
       url: 'https://github.com/Sjking2025/',
       color: '#E2E8F0',
+      glassColor: 'graphite' as const,
       span: 'lg:col-span-3',
     },
     {
@@ -35,6 +36,7 @@ const Profiles = () => {
       icon: Linkedin,
       url: 'https://www.linkedin.com/in/sanjayr005/',
       color: '#38BDF8',
+      glassColor: 'blue' as const,
       span: 'lg:col-span-3',
     },
     {
@@ -45,6 +47,7 @@ const Profiles = () => {
       icon: Brain,
       url: 'https://leetcode.com/u/Nzby4lhnVC/',
       color: '#FFA116',
+      glassColor: 'orange' as const,
       span: 'lg:col-span-2',
     },
     {
@@ -55,6 +58,7 @@ const Profiles = () => {
       icon: Code,
       url: 'https://www.geeksforgeeks.org/profile/sanjayb7pk',
       color: '#2F8D46',
+      glassColor: 'green' as const,
       span: 'lg:col-span-2',
     },
     {
@@ -65,6 +69,7 @@ const Profiles = () => {
       icon: PenTool,
       url: 'https://dev.to',
       color: '#A78BFA',
+      glassColor: 'purple' as const,
       span: 'lg:col-span-2',
     },
   ];
@@ -95,76 +100,74 @@ const Profiles = () => {
           </p>
         </motion.div>
 
-        {/* GlassIcons Interactive Platform Launchpad */}
-        <div className="py-2">
-          <GlassIcons
-            size={72}
-            gap={48}
-            columns={5}
-            labels="always"
-            plate="tilt"
-            hover="lift"
-            items={[
-              { icon: <Github />, color: 'graphite', label: 'GitHub', href: 'https://github.com/Sjking2025/', target: '_blank' },
-              { icon: <Linkedin />, color: 'blue', label: 'LinkedIn', href: 'https://www.linkedin.com/in/sanjayr005/', target: '_blank' },
-              { icon: <Brain />, color: 'orange', label: 'LeetCode', href: 'https://leetcode.com/u/Nzby4lhnVC/', target: '_blank' },
-              { icon: <Code />, color: 'green', label: 'GeeksForGeeks', href: 'https://www.geeksforgeeks.org/profile/sanjayb7pk', target: '_blank' },
-              { icon: <PenTool />, color: 'purple', label: 'Dev.to', href: 'https://dev.to', target: '_blank' },
-            ]}
-          />
-        </div>
-
-        {/* Balanced 6-column Bento Grid (2 wide on top + 3 equal below) */}
+        {/* Balanced 6-column Bento Grid with GlassIcons inside each card */}
         <section aria-label="Developer Profiles" className="grid md:grid-cols-2 lg:grid-cols-6 gap-5">
           {profiles.map((profile) => {
             const Icon = profile.icon;
             return (
-              <a
+              <SpotlightCard
                 key={profile.name}
-                href={profile.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`block group rounded-3xl ${profile.span}`}
+                spotlightColor={`${profile.color}22`}
+                className={`p-6 h-full flex flex-col justify-between transition-transform duration-200 hover:-translate-y-1 ${profile.span}`}
               >
-                <SpotlightCard
-                  spotlightColor={`${profile.color}22`}
-                  className="p-6 h-full flex flex-col justify-between transition-transform duration-200 group-hover:-translate-y-1"
-                >
-                  <div className="space-y-4">
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-center gap-3.5">
-                        <div
-                          className="w-12 h-12 rounded-2xl border border-white/10 bg-white/[0.05] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover:scale-105"
-                          style={{ color: profile.color }}
-                        >
-                          <Icon className="w-6 h-6" aria-hidden="true" />
-                        </div>
-                        <div>
-                          <h2 className="text-xl font-bold group-hover:text-primary transition-colors">
-                            {profile.name}
-                          </h2>
-                          <p className="text-xs font-mono text-muted-foreground">{profile.handle}</p>
-                        </div>
+                <div className="space-y-4">
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-4">
+                      <div className="pl-1 pt-1 shrink-0">
+                        <GlassIcons
+                          size={48}
+                          gap={0}
+                          columns={1}
+                          labels="none"
+                          plate="tilt"
+                          hover="lift"
+                          className="!m-0 shrink-0"
+                          items={[
+                            {
+                              icon: <Icon />,
+                              color: profile.glassColor,
+                              label: profile.name,
+                              href: profile.url,
+                              target: '_blank',
+                            },
+                          ]}
+                        />
                       </div>
-
-                      <ArrowUpRight
-                        className="w-5 h-5 text-muted-foreground group-hover:text-primary group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0"
-                        aria-hidden="true"
-                      />
+                      <div>
+                        <a
+                          href={profile.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="text-xl font-bold hover:text-primary transition-colors inline-block"
+                        >
+                          {profile.name}
+                        </a>
+                        <p className="text-xs font-mono text-muted-foreground">{profile.handle}</p>
+                      </div>
                     </div>
 
-                    <p className="text-sm text-muted-foreground leading-relaxed">
-                      {profile.description}
-                    </p>
+                    <a
+                      href={profile.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Visit ${profile.name} profile`}
+                      className="p-2 rounded-xl border border-white/10 bg-white/[0.04] text-muted-foreground hover:text-primary hover:border-primary/40 transition-colors shrink-0"
+                    >
+                      <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                    </a>
                   </div>
 
-                  <div className="pt-4 mt-5 border-t border-white/[0.08] flex items-center justify-between gap-2">
-                    <span className="text-xs font-mono font-medium text-primary">
-                      {profile.stats}
-                    </span>
-                  </div>
-                </SpotlightCard>
-              </a>
+                  <p className="text-sm text-muted-foreground leading-relaxed">
+                    {profile.description}
+                  </p>
+                </div>
+
+                <div className="pt-4 mt-5 border-t border-white/[0.08] flex items-center justify-between gap-2">
+                  <span className="text-xs font-mono font-medium text-primary">
+                    {profile.stats}
+                  </span>
+                </div>
+              </SpotlightCard>
             );
           })}
         </section>

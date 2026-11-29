@@ -13,6 +13,7 @@ interface Skill {
 interface SkillCategoryData {
   category: string;
   subtitle: string;
+  glassColor: string;
   icon: React.ReactNode;
   skills: Skill[];
 }
@@ -30,7 +31,8 @@ const Skills = () => {
     {
       category: 'Frontend Development',
       subtitle: 'Interfaces, Motion & Design Systems',
-      icon: <Palette className="w-5 h-5 text-cyber-blue" aria-hidden="true" />,
+      glassColor: 'blue',
+      icon: <Palette aria-hidden="true" />,
       skills: [
         { name: 'React.js', level: 95, color: '#61DAFB' },
         { name: 'TypeScript', level: 90, color: '#3178C6' },
@@ -41,7 +43,8 @@ const Skills = () => {
     {
       category: 'Backend Development',
       subtitle: 'APIs, Real-Time & Business Logic',
-      icon: <Settings className="w-5 h-5 text-neon-green" aria-hidden="true" />,
+      glassColor: 'green',
+      icon: <Settings aria-hidden="true" />,
       skills: [
         { name: 'Node.js', level: 92, color: '#339933' },
         { name: 'Express.js', level: 90, color: '#A3E635' },
@@ -52,7 +55,8 @@ const Skills = () => {
     {
       category: 'Database & Cloud',
       subtitle: 'Persistence, Storage & Infra',
-      icon: <Cloud className="w-5 h-5 text-cyber-purple" aria-hidden="true" />,
+      glassColor: 'purple',
+      icon: <Cloud aria-hidden="true" />,
       skills: [
         { name: 'MongoDB', level: 87, color: '#47A248' },
         { name: 'PostgreSQL / SQL', level: 85, color: '#F59E0B' },
@@ -63,7 +67,8 @@ const Skills = () => {
     {
       category: 'Tools & Craft',
       subtitle: 'Workflow, Design & Deployment',
-      icon: <Wrench className="w-5 h-5 text-electric-pink" aria-hidden="true" />,
+      glassColor: 'pink',
+      icon: <Wrench aria-hidden="true" />,
       skills: [
         { name: 'Git & GitHub', level: 95, color: '#F05032' },
         { name: 'Figma', level: 85, color: '#F24E1E' },
@@ -92,24 +97,6 @@ const Skills = () => {
           </p>
         </motion.div>
 
-        {/* GlassIcons Domain Showcase */}
-        <div className="py-2">
-          <GlassIcons
-            size={66}
-            gap={48}
-            columns={4}
-            labels="always"
-            plate="tilt"
-            hover="lift"
-            items={[
-              { icon: <Palette />, color: 'blue', label: 'Frontend' },
-              { icon: <Settings />, color: 'green', label: 'Backend' },
-              { icon: <Cloud />, color: 'purple', label: 'Cloud & DB' },
-              { icon: <Wrench />, color: 'pink', label: 'Tools & CI/CD' },
-            ]}
-          />
-        </div>
-
         {/* 2x2 Bento Grid of Skill Categories */}
         <section aria-label="Technical Skills" className="grid md:grid-cols-2 gap-6">
           {skillCategories.map((category, categoryIndex) => (
@@ -135,9 +122,18 @@ const SkillCategoryCard = ({ category, index }: { category: SkillCategoryData; i
   return (
     <div ref={ref}>
       <SpotlightCard className="p-6 sm:p-7 h-full space-y-6">
-        <div className="flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-2xl bg-white/[0.06] border border-white/10 flex items-center justify-center shrink-0">
-            {category.icon}
+        <div className="flex items-center gap-4">
+          <div className="pl-1 pt-1 shrink-0">
+            <GlassIcons
+              size={46}
+              gap={0}
+              columns={1}
+              labels="none"
+              plate="tilt"
+              hover="lift"
+              className="!m-0 shrink-0"
+              items={[{ icon: category.icon, color: category.glassColor, label: category.category }]}
+            />
           </div>
           <div>
             <h2 className="text-xl font-bold tracking-tight">{category.category}</h2>
