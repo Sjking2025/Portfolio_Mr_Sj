@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import ThreeScene from '../components/ThreeScene';
 import SpotlightCard from '../components/SpotlightCard';
 import GlassIcons from '../components/GlassIcons';
+import ActionSpark from '../components/ActionSpark';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -113,46 +114,52 @@ const Hero = () => {
 
             {/* Primary & Secondary CTA Row */}
             <div className="flex flex-wrap items-center gap-3.5 pt-1">
-              <motion.button
-                type="button"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => navigate('/projects')}
-                className="inline-flex items-center gap-2 rounded-2xl bg-primary px-7 py-3.5 text-sm sm:text-base font-semibold text-primary-foreground shadow-lg shadow-primary/25 hover:opacity-95 transition-all cursor-pointer"
-              >
-                <span>Explore My Work</span>
-                <ArrowRight className="w-4 h-4" aria-hidden="true" />
-              </motion.button>
+              <ActionSpark shape="streak" sparkCount={8} sparkRadius={24} sparkSize={9} duration={380}>
+                <motion.button
+                  type="button"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  onClick={() => navigate('/projects')}
+                  className="inline-flex items-center gap-2 rounded-2xl bg-primary px-7 py-3.5 text-sm sm:text-base font-semibold text-primary-foreground shadow-lg shadow-primary/25 hover:opacity-95 transition-all cursor-pointer"
+                >
+                  <span>Explore My Work</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </motion.button>
+              </ActionSpark>
 
-              <motion.button
-                type="button"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                onClick={() => navigate('/contact')}
-                onMouseEnter={() => setIsHovered(true)}
-                onMouseLeave={() => setIsHovered(false)}
-                className="inline-flex items-center gap-2 rounded-2xl glass-effect px-6 py-3.5 text-sm sm:text-base font-semibold text-foreground hover:bg-white/[0.08] transition-all cursor-pointer"
-              >
-                <span>Let&apos;s Work Together</span>
-                <Handshake
-                  className={`w-4 h-4 text-primary transition-transform duration-200 ${
-                    isHovered ? 'rotate-0 scale-110' : '-rotate-12 opacity-80'
-                  }`}
-                  aria-hidden="true"
-                />
-              </motion.button>
+              <ActionSpark sparkCount={8} sparkRadius={20} sparkSize={7} duration={340}>
+                <motion.button
+                  type="button"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                  onClick={() => navigate('/contact')}
+                  onMouseEnter={() => setIsHovered(true)}
+                  onMouseLeave={() => setIsHovered(false)}
+                  className="inline-flex items-center gap-2 rounded-2xl glass-effect px-6 py-3.5 text-sm sm:text-base font-semibold text-foreground hover:bg-white/[0.08] transition-all cursor-pointer"
+                >
+                  <span>Let&apos;s Work Together</span>
+                  <Handshake
+                    className={`w-4 h-4 text-primary transition-transform duration-200 ${
+                      isHovered ? 'rotate-0 scale-110' : '-rotate-12 opacity-80'
+                    }`}
+                    aria-hidden="true"
+                  />
+                </motion.button>
+              </ActionSpark>
             </div>
 
             {/* Compact Resume Utility Row */}
             <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground pt-1">
-              <a
-                href="/resume.pdf"
-                download="SANJAY_R_Resume.pdf"
-                className="inline-flex items-center gap-1.5 font-medium text-foreground/85 hover:text-primary transition-colors py-1"
-              >
-                <FileDown className="w-4 h-4 text-primary" aria-hidden="true" />
-                <span>Download Resume</span>
-              </a>
+              <ActionSpark shape="dot" sparkCount={7} sparkRadius={18} sparkSize={6} duration={320}>
+                <a
+                  href="/resume.pdf"
+                  download="SANJAY_R_Resume.pdf"
+                  className="inline-flex items-center gap-1.5 font-medium text-foreground/85 hover:text-primary transition-colors py-1"
+                >
+                  <FileDown className="w-4 h-4 text-primary" aria-hidden="true" />
+                  <span>Download Resume</span>
+                </a>
+              </ActionSpark>
               <span className="text-white/15">|</span>
               <a
                 href="/resume.pdf"

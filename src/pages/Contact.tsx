@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useForm } from 'react-hook-form';
 import SpotlightCard from '../components/SpotlightCard';
 import GlassIcons from '../components/GlassIcons';
+import ActionSpark from '../components/ActionSpark';
 import {
   Mail,
   Phone,
@@ -259,23 +260,34 @@ const Contact = () => {
                 )}
               </div>
 
-              <button
-                type="submit"
+              <ActionSpark
+                fullWidth
                 disabled={isLoading}
-                className="w-full py-3.5 px-6 bg-primary text-primary-foreground rounded-xl font-semibold shadow-lg shadow-primary/25 hover:opacity-95 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
+                shape="streak"
+                sparkCount={10}
+                sparkRadius={26}
+                sparkSize={9}
+                duration={400}
+                ring
               >
-                {isLoading ? (
-                  <>
-                    <span className="w-4 h-4 border-2 border-primary-foreground border-t-transparent rounded-full animate-spin" />
-                    <span>Sending...</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Send Message</span>
-                    <Send className="w-4 h-4" aria-hidden="true" />
-                  </>
-                )}
-              </button>
+                <button
+                  type="submit"
+                  disabled={isLoading}
+                  className="w-full py-3.5 px-6 bg-primary text-primary-foreground rounded-xl font-semibold shadow-lg shadow-primary/25 hover:opacity-95 transition-opacity disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  {isLoading ? (
+                    <>
+                      <span className="w-4 h-4 border-2 border-primary-foreground border-t-transparent rounded-full animate-spin" />
+                      <span>Sending...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Send Message</span>
+                      <Send className="w-4 h-4" aria-hidden="true" />
+                    </>
+                  )}
+                </button>
+              </ActionSpark>
             </form>
 
             <AnimatePresence>
@@ -374,18 +386,28 @@ const Contact = () => {
                     </div>
 
                     {method.copyable && (
-                      <button
-                        type="button"
-                        onClick={() => handleCopy(method.title, method.value)}
-                        aria-label={`Copy ${method.title}`}
-                        className="p-2.5 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/10 text-muted-foreground hover:text-primary transition-colors cursor-pointer shrink-0"
+                      <ActionSpark
+                        sparkColor={['#34d399', '#10b981', '#ffffff']}
+                        shape="dot"
+                        sparkCount={8}
+                        sparkRadius={18}
+                        sparkSize={6}
+                        duration={340}
+                        className="shrink-0"
                       >
-                        {isCopied ? (
-                          <Check className="w-4 h-4 text-emerald-400" aria-hidden="true" />
-                        ) : (
-                          <Copy className="w-4 h-4" aria-hidden="true" />
-                        )}
-                      </button>
+                        <button
+                          type="button"
+                          onClick={() => handleCopy(method.title, method.value)}
+                          aria-label={`Copy ${method.title}`}
+                          className="p-2.5 rounded-xl border border-white/10 bg-white/[0.04] hover:bg-white/10 text-muted-foreground hover:text-primary transition-colors cursor-pointer"
+                        >
+                          {isCopied ? (
+                            <Check className="w-4 h-4 text-emerald-400" aria-hidden="true" />
+                          ) : (
+                            <Copy className="w-4 h-4" aria-hidden="true" />
+                          )}
+                        </button>
+                      </ActionSpark>
                     )}
                   </div>
                 </SpotlightCard>

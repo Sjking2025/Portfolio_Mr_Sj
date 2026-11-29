@@ -1,11 +1,13 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Palette, Check, X } from 'lucide-react';
 import { useTheme } from '@/contexts/ThemeContext';
 import { useDemo } from '@/contexts/DemoContext';
+import ActionSpark from '@/components/ActionSpark';
 
 const ThemeSelector: React.FC = () => {
     const [isOpen, setIsOpen] = useState(false);
+    const closeTimerRef = useRef<number | null>(null);
     const { currentTheme, setTheme, themes } = useTheme();
     const { isDemoActive } = useDemo();
 
@@ -18,11 +20,21 @@ const ThemeSelector: React.FC = () => {
         return () => window.removeEventListener('keydown', onKeyDown);
     }, [isOpen]);
 
+    useEffect(() => {
+        return () => {
+            if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
+        };
+    }, []);
+
     if (isDemoActive) return null;
 
     const handleThemeSelect = (themeId: string) => {
         setTheme(themeId);
-        setIsOpen(false);
+        if (closeTimerRef.current) window.clearTimeout(closeTimerRef.current);
+        closeTimerRef.current = window.setTimeout(() => {
+            setIsOpen(false);
+            closeTimerRef.current = null;
+        }, 200);
     };
 
     return (
@@ -89,14 +101,27 @@ const ThemeSelector: React.FC = () => {
                             {/* Theme Grid */}
                             <div className="grid grid-cols-5 gap-3">
                                 {themes.map((theme) => (
-                                    <motion.button
+                                    <ActionSpark
                                         key={theme.id}
-                                        onClick={() => handleThemeSelect(theme.id)}
-                                        whileHover={{ scale: 1.15, y: -2 }}
-                                        whileTap={{ scale: 0.95 }}
-                                        className="relative group"
-                                        title={theme.name}
+                                        sparkColor={[theme.preview.primary, theme.preview.accent, '#ffffff']}
+                                        sparkCount={10}
+                                        sparkRadius={26}
+                                        sparkSize={9}
+                                        duration={380}
+                                        shape="streak"
+                                        ring
+                                        glow={0.45}
+                                        className="justify-center"
                                     >
+                                        <motion.button
+                                            type="button"
+                                            onClick={() => handleThemeSelect(theme.id)}
+                                            whileHover={{ scale: 1.15, y: -2 }}
+                                            whileTap={{ scale: 0.95 }}
+                                            className="relative group cursor-pointer"
+                                            title={theme.name}
+                                            aria-label={`Select ${theme.name} theme`}
+                                        >
                                         {/* Theme Color Circle */}
                                         <div
                                             className="w-12 h-12 rounded-full relative overflow-hidden shadow-lg transition-all duration-300"
@@ -120,12 +145,13 @@ const ThemeSelector: React.FC = () => {
                                         </div>
 
                                         {/* Theme Name Tooltip */}
-                                        <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
-                                            <span className="text-[10px] text-muted-foreground whitespace-nowrap bg-background/80 px-2 py-1 rounded">
-                                                {theme.name}
-                                            </span>
-                                        </div>
-                                    </motion.button>
+                                            <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none">
+                                                <span className="text-[10px] text-muted-foreground whitespace-nowrap bg-background/80 px-2 py-1 rounded">
+                                                    {theme.name}
+                                                </span>
+                                            </div>
+                                        </motion.button>
+                                    </ActionSpark>
                                 ))}
                             </div>
 
