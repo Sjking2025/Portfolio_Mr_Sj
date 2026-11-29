@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Github, Linkedin, Mail, ArrowUpRight, Command } from 'lucide-react';
+import GlassIcons from './GlassIcons';
 
 interface FooterProps {
   onOpenCommandPalette?: () => void;
@@ -38,8 +39,8 @@ const Footer: React.FC<FooterProps> = ({ onOpenCommandPalette }) => {
             <Link to="/contact" className="hover:text-foreground transition-colors">Contact</Link>
           </nav>
 
-          {/* Actions & Socials */}
-          <div className="flex items-center gap-3">
+          {/* Actions & GlassIcons Socials */}
+          <div className="flex flex-wrap items-center gap-4">
             {onOpenCommandPalette && (
               <button
                 type="button"
@@ -51,24 +52,36 @@ const Footer: React.FC<FooterProps> = ({ onOpenCommandPalette }) => {
                 <span>K</span>
               </button>
             )}
-            <a
-              href="https://github.com/Sjking2025/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="GitHub profile"
-              className="p-2.5 rounded-xl border border-white/10 bg-white/5 text-muted-foreground hover:text-foreground hover:border-white/20 transition-colors"
-            >
-              <Github className="h-4 w-4" />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/sanjayr005/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn profile"
-              className="p-2.5 rounded-xl border border-white/10 bg-white/5 text-muted-foreground hover:text-foreground hover:border-white/20 transition-colors"
-            >
-              <Linkedin className="h-4 w-4" />
-            </a>
+            <GlassIcons
+              size={38}
+              gap={16}
+              columns={3}
+              labels="hover"
+              plate="tilt"
+              hover="lift"
+              items={[
+                {
+                  icon: <Github />,
+                  color: 'graphite',
+                  label: 'GitHub',
+                  href: 'https://github.com/Sjking2025/',
+                  target: '_blank',
+                },
+                {
+                  icon: <Linkedin />,
+                  color: 'blue',
+                  label: 'LinkedIn',
+                  href: 'https://www.linkedin.com/in/sanjayr005/',
+                  target: '_blank',
+                },
+                {
+                  icon: <Mail />,
+                  color: 'purple',
+                  label: 'Email',
+                  href: 'mailto:sanjayias91@gmail.com',
+                },
+              ]}
+            />
             <Link
               to="/contact"
               className="inline-flex items-center gap-1.5 rounded-xl bg-primary px-4 py-2 text-xs font-semibold text-primary-foreground shadow-sm hover:opacity-90 transition-opacity"

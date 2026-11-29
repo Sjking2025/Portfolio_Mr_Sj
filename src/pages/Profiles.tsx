@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import SpotlightCard from '../components/SpotlightCard';
+import GlassIcons from '../components/GlassIcons';
 import {
   Github,
   Brain,
@@ -93,6 +94,25 @@ const Profiles = () => {
             Explore my open-source repositories, algorithmic problem solving, and engineering network.
           </p>
         </motion.div>
+
+        {/* GlassIcons Interactive Platform Launchpad */}
+        <div className="py-2">
+          <GlassIcons
+            size={72}
+            gap={48}
+            columns={5}
+            labels="always"
+            plate="tilt"
+            hover="lift"
+            items={[
+              { icon: <Github />, color: 'graphite', label: 'GitHub', href: 'https://github.com/Sjking2025/', target: '_blank' },
+              { icon: <Linkedin />, color: 'blue', label: 'LinkedIn', href: 'https://www.linkedin.com/in/sanjayr005/', target: '_blank' },
+              { icon: <Brain />, color: 'orange', label: 'LeetCode', href: 'https://leetcode.com/u/Nzby4lhnVC/', target: '_blank' },
+              { icon: <Code />, color: 'green', label: 'GeeksForGeeks', href: 'https://www.geeksforgeeks.org/profile/sanjayb7pk', target: '_blank' },
+              { icon: <PenTool />, color: 'purple', label: 'Dev.to', href: 'https://dev.to', target: '_blank' },
+            ]}
+          />
+        </div>
 
         {/* Balanced 6-column Bento Grid (2 wide on top + 3 equal below) */}
         <section aria-label="Developer Profiles" className="grid md:grid-cols-2 lg:grid-cols-6 gap-5">

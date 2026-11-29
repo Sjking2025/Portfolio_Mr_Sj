@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import SpotlightCard from '../components/SpotlightCard';
+import GlassIcons from '../components/GlassIcons';
 import { Rocket, Users, Cpu, Sparkles, MapPin, ArrowRight, FileDown } from 'lucide-react';
 
 const About = () => {
@@ -152,6 +153,23 @@ const About = () => {
           <div className="text-center space-y-2">
             <p className="text-xs font-mono uppercase tracking-widest text-primary">What I Bring</p>
             <h3 className="text-3xl font-bold tracking-tight">Core Engineering Pillars</h3>
+          </div>
+
+          <div className="py-2">
+            <GlassIcons
+              size={64}
+              gap={48}
+              columns={4}
+              labels="always"
+              plate="tilt"
+              hover="lift"
+              items={[
+                { icon: <Rocket />, color: 'purple', label: 'Architecture' },
+                { icon: <Cpu />, color: 'blue', label: 'Real-Time & AI' },
+                { icon: <Users />, color: 'teal', label: 'Leadership' },
+                { icon: <Sparkles />, color: 'pink', label: 'UI/UX Craft' },
+              ]}
+            />
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">

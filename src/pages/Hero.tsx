@@ -3,14 +3,19 @@ import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import ThreeScene from '../components/ThreeScene';
 import SpotlightCard from '../components/SpotlightCard';
+import GlassIcons from '../components/GlassIcons';
 import {
   ArrowRight,
   ArrowUpRight,
   ExternalLink,
   Eye,
   FileDown,
+  Github,
   Handshake,
   Layers,
+  Linkedin,
+  Mail,
+  Rocket,
   Sparkles,
   Terminal,
   Zap,
@@ -362,6 +367,68 @@ const Hero = () => {
               );
             })}
           </div>
+        </section>
+
+        {/* ================= GLASS ICONS QUICK LAUNCHPAD ================= */}
+        <section aria-label="Quick Launch Dock" className="space-y-6">
+          <SpotlightCard className="p-8 sm:p-10 text-center space-y-8">
+            <div className="space-y-2">
+              <p className="text-xs font-mono uppercase tracking-widest text-primary">Quick Launch</p>
+              <h2 className="text-2xl sm:text-3xl font-bold tracking-tight">Explore &amp; Connect</h2>
+            </div>
+
+            <div className="py-2">
+              <GlassIcons
+                size={66}
+                gap={44}
+                columns={6}
+                labels="always"
+                plate="tilt"
+                hover="lift"
+                items={[
+                  {
+                    icon: <Rocket />,
+                    color: 'purple',
+                    label: 'Projects',
+                    onClick: () => navigate('/projects'),
+                  },
+                  {
+                    icon: <Zap />,
+                    color: 'teal',
+                    label: 'Skills',
+                    onClick: () => navigate('/skills'),
+                  },
+                  {
+                    icon: <Github />,
+                    color: 'graphite',
+                    label: 'GitHub',
+                    href: 'https://github.com/Sjking2025/',
+                    target: '_blank',
+                  },
+                  {
+                    icon: <Linkedin />,
+                    color: 'blue',
+                    label: 'LinkedIn',
+                    href: 'https://www.linkedin.com/in/sanjayr005/',
+                    target: '_blank',
+                  },
+                  {
+                    icon: <FileDown />,
+                    color: 'orange',
+                    label: 'Resume',
+                    href: '/resume.pdf',
+                    target: '_blank',
+                  },
+                  {
+                    icon: <Mail />,
+                    color: 'green',
+                    label: 'Contact',
+                    onClick: () => navigate('/contact'),
+                  },
+                ]}
+              />
+            </div>
+          </SpotlightCard>
         </section>
       </div>
     </div>

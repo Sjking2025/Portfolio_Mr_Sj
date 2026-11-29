@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useForm } from 'react-hook-form';
 import SpotlightCard from '../components/SpotlightCard';
+import GlassIcons from '../components/GlassIcons';
 import {
   Mail,
   Phone,
@@ -15,7 +16,6 @@ import {
   XCircle,
   Copy,
   Check,
-  Sparkles,
 } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -32,7 +32,6 @@ const Contact = () => {
   const [error, setError] = useState<string | null>(null);
   const [currentTime, setCurrentTime] = useState<string>('');
   const [currentDate, setCurrentDate] = useState<string>('');
-  const [isOrbitActive, setIsOrbitActive] = useState(false);
   const [copiedField, setCopiedField] = useState<string | null>(null);
 
   useEffect(() => {
@@ -137,13 +136,6 @@ const Contact = () => {
       description: 'Available for remote & local roles',
       copyable: false,
     },
-  ];
-
-  const socialLinks = [
-    { name: 'LinkedIn', url: 'https://www.linkedin.com/in/sanjayr005/', icon: <Linkedin className="w-5 h-5" />, color: '#0077B5' },
-    { name: 'GitHub', url: 'https://github.com/Sjking2025/', icon: <Github className="w-5 h-5" />, color: '#181717' },
-    { name: 'Instagram', url: 'https://www.instagram.com/itz_me_sj20/', icon: <Instagram className="w-5 h-5" />, color: '#E4405F' },
-    { name: 'Email', url: 'mailto:sanjayias91@gmail.com', icon: <Mail className="w-5 h-5" />, color: '#8b5cf6' },
   ];
 
   return (
@@ -379,98 +371,52 @@ const Contact = () => {
               );
             })}
 
-            {/* Interactive Social Connect Orbit */}
-            <SpotlightCard className="p-6">
-              <div
-                className="relative h-64 flex items-center justify-center group/orbit"
-                onMouseEnter={() => setIsOrbitActive(true)}
-                onMouseLeave={() => setIsOrbitActive(false)}
-                onClick={() => setIsOrbitActive((prev) => !prev)}
-              >
-                <motion.button
-                  type="button"
-                  aria-label="Toggle social orbit links"
-                  className="relative z-10 w-24 h-24 rounded-full flex flex-col items-center justify-center cursor-pointer border border-white/20"
-                  animate={{
-                    background: isOrbitActive
-                      ? 'radial-gradient(circle, #FDE047 0%, #F59E0B 60%, #EA580C 100%)'
-                      : 'linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)))',
-                    boxShadow: isOrbitActive
-                      ? '0 0 40px rgba(245, 158, 11, 0.55)'
-                      : '0 8px 24px hsl(var(--primary) / 0.3)',
-                    scale: isOrbitActive ? 1.06 : 1,
-                  }}
-                  transition={{ duration: 0.3 }}
-                >
-                  {isOrbitActive ? (
-                    <Sparkles className="w-6 h-6 text-amber-950" aria-hidden="true" />
-                  ) : (
-                    <span className="text-xs font-bold text-white text-center leading-tight">
-                      Let&apos;s
-                      <br />
-                      Connect
-                    </span>
-                  )}
-                </motion.button>
-
-                <motion.div
-                  aria-hidden="true"
-                  className="absolute w-52 h-52 rounded-full border border-dashed"
-                  animate={{
-                    opacity: isOrbitActive ? 1 : 0.15,
-                    scale: isOrbitActive ? 1 : 0.7,
-                    borderColor: isOrbitActive ? 'hsl(var(--primary) / 0.45)' : 'rgba(255,255,255,0.1)',
-                  }}
-                  transition={{ duration: 0.3 }}
-                />
-
-                <div className={`absolute w-52 h-52 pointer-events-none ${isOrbitActive ? 'animate-orbit' : ''}`}>
-                  {socialLinks.map((social, index) => {
-                    const angle = (index * 360) / socialLinks.length;
-                    const radius = 104;
-                    const targetX = Math.cos(((angle - 90) * Math.PI) / 180) * radius;
-                    const targetY = Math.sin(((angle - 90) * Math.PI) / 180) * radius;
-
-                    return (
-                      <motion.a
-                        key={social.name}
-                        href={social.url}
-                        target={social.url.startsWith('http') ? '_blank' : undefined}
-                        rel={social.url.startsWith('http') ? 'noopener noreferrer' : undefined}
-                        aria-label={`Connect on ${social.name}`}
-                        onClick={(e) => e.stopPropagation()}
-                        className="pointer-events-auto absolute w-11 h-11 rounded-full flex items-center justify-center hover:scale-115 transition-transform shadow-lg"
-                        style={{
-                          backgroundColor: social.color === '#181717' ? '#ffffff' : social.color,
-                          color: social.color === '#181717' ? '#181717' : '#ffffff',
-                          left: 'calc(50% - 22px)',
-                          top: 'calc(50% - 22px)',
-                        }}
-                        animate={{
-                          x: isOrbitActive ? targetX : 0,
-                          y: isOrbitActive ? targetY : 0,
-                          scale: isOrbitActive ? 1 : 0,
-                          opacity: isOrbitActive ? 1 : 0,
-                        }}
-                        transition={{
-                          type: 'spring',
-                          stiffness: 260,
-                          damping: 22,
-                          delay: isOrbitActive ? index * 0.06 : 0,
-                        }}
-                      >
-                        <span className={isOrbitActive ? 'animate-counter-orbit' : ''}>
-                          {social.icon}
-                        </span>
-                      </motion.a>
-                    );
-                  })}
-                </div>
+            {/* GlassIcons Social Connect Dock */}
+            <SpotlightCard className="p-6 sm:p-8 text-center space-y-6">
+              <div className="space-y-1">
+                <p className="text-xs font-mono uppercase tracking-widest text-primary">Socials</p>
+                <h3 className="text-lg font-bold">Connect Directly</h3>
               </div>
 
-              <p className="text-center text-xs text-muted-foreground">
-                {isOrbitActive ? 'Click any icon to connect' : 'Hover or tap center to reveal social links'}
-              </p>
+              <div className="py-2">
+                <GlassIcons
+                  size={60}
+                  gap={34}
+                  columns={4}
+                  labels="always"
+                  plate="tilt"
+                  hover="lift"
+                  items={[
+                    {
+                      icon: <Linkedin />,
+                      color: 'blue',
+                      label: 'LinkedIn',
+                      href: 'https://www.linkedin.com/in/sanjayr005/',
+                      target: '_blank',
+                    },
+                    {
+                      icon: <Github />,
+                      color: 'graphite',
+                      label: 'GitHub',
+                      href: 'https://github.com/Sjking2025/',
+                      target: '_blank',
+                    },
+                    {
+                      icon: <Instagram />,
+                      color: 'pink',
+                      label: 'Instagram',
+                      href: 'https://www.instagram.com/itz_me_sj20/',
+                      target: '_blank',
+                    },
+                    {
+                      icon: <Mail />,
+                      color: 'purple',
+                      label: 'Email',
+                      href: 'mailto:sanjayias91@gmail.com',
+                    },
+                  ]}
+                />
+              </div>
             </SpotlightCard>
           </div>
         </div>

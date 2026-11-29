@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import SpotlightCard from '../components/SpotlightCard';
+import GlassIcons from '../components/GlassIcons';
 import { Palette, Settings, Cloud, Wrench, Award, Eye, ArrowUpRight } from 'lucide-react';
 
 interface Skill {
@@ -90,6 +91,24 @@ const Skills = () => {
             Core engineering stack, cloud infrastructure capabilities, and verified industry certifications.
           </p>
         </motion.div>
+
+        {/* GlassIcons Domain Showcase */}
+        <div className="py-2">
+          <GlassIcons
+            size={66}
+            gap={48}
+            columns={4}
+            labels="always"
+            plate="tilt"
+            hover="lift"
+            items={[
+              { icon: <Palette />, color: 'blue', label: 'Frontend' },
+              { icon: <Settings />, color: 'green', label: 'Backend' },
+              { icon: <Cloud />, color: 'purple', label: 'Cloud & DB' },
+              { icon: <Wrench />, color: 'pink', label: 'Tools & CI/CD' },
+            ]}
+          />
+        </div>
 
         {/* 2x2 Bento Grid of Skill Categories */}
         <section aria-label="Technical Skills" className="grid md:grid-cols-2 gap-6">
