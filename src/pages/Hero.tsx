@@ -1,189 +1,323 @@
-
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { useNavigate } from 'react-router-dom';
 import ThreeScene from '../components/ThreeScene';
-import { FileDown, Handshake } from 'lucide-react';
+import SpotlightCard from '../components/SpotlightCard';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  ExternalLink,
+  Eye,
+  FileDown,
+  Handshake,
+  Layers,
+  Sparkles,
+  Terminal,
+  Zap,
+} from 'lucide-react';
 
 const Hero = () => {
   const navigate = useNavigate();
   const [isHovered, setIsHovered] = useState(false);
 
-  const textVariants = {
-    hidden: { opacity: 0, y: 50 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.8,
-        staggerChildren: 0.2,
-      },
+  const featuredHighlights = [
+    {
+      title: 'PrintFlow',
+      tag: 'Full-Stack SaaS',
+      summary: 'Digital command center for modern print shops with automated quoting, priority queue & Razorpay.',
+      image: '/screenshots/printflow/cover.png',
+      liveUrl: 'https://printflow-order-management-frontend.vercel.app/',
+      stack: ['Spring Boot', 'React', 'PostgreSQL', 'Razorpay'],
     },
-  };
+    {
+      title: 'BUZZER.IO',
+      tag: 'Real-Time WebSocket',
+      summary: 'Millisecond-accurate competitive quiz buzzer arena with live queue ladder & public podium.',
+      image: '/screenshots/buzzer-app/cover.png',
+      liveUrl: 'https://buzzer-app-five.vercel.app/',
+      stack: ['React 19', 'Socket.IO', 'Express 5', 'Tailwind'],
+    },
+    {
+      title: 'Resume Builder Pro',
+      tag: 'AI & Career Tech',
+      summary: '18-template ATS resume studio, instant portfolio generator, and AI skill-gap roadmap analyzer.',
+      image: '/screenshots/resume-builder/cover.png',
+      liveUrl: 'https://resume-builder-pro-gilt.vercel.app/',
+      stack: ['React', 'Python', 'AI / ML', 'PDF Engine'],
+    },
+  ];
 
-  const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6 },
+  const capabilities = [
+    {
+      icon: Layers,
+      title: 'Full-Stack Architecture',
+      description: 'End-to-end systems built with React, TypeScript, Node.js, Spring Boot, and PostgreSQL.',
     },
-  };
+    {
+      icon: Zap,
+      title: 'Real-Time & AI Systems',
+      description: 'Sub-millisecond WebSocket apps, intelligent parsers, and automated workflow engines.',
+    },
+    {
+      icon: Sparkles,
+      title: 'Design Engineering',
+      description: 'Accessible, tactile interfaces with cohesive design tokens, micro-interactions, and 60fps polish.',
+    },
+  ];
 
   return (
-    <div className="min-h-screen flex items-center justify-center px-4 pt-20">
-      <div className="container mx-auto">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Left side - Text content */}
+    <div className="min-h-screen px-4 pt-28 md:pt-36 pb-20">
+      <div className="container mx-auto max-w-6xl space-y-28">
+        {/* ================= HERO SECTION ================= */}
+        <section aria-label="Introduction" className="grid lg:grid-cols-12 gap-12 items-center">
+          {/* Left column - Editorial Intro & CTA Hierarchy */}
           <motion.div
-            variants={textVariants}
-            initial="hidden"
-            animate="visible"
-            className="space-y-8"
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: 'easeOut' }}
+            className="lg:col-span-7 space-y-7"
           >
-            <motion.div variants={itemVariants}>
-              <h1 className="text-5xl md:text-7xl font-bold leading-tight">
-                <span className="block">Hi, I'm</span>
-                <span className="block gradient-text ">
-                  SANJAY
-                </span>
+            {/* Availability Status Pill */}
+            <div className="inline-flex items-center gap-2.5 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-muted-foreground">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
+              </span>
+              <span>Available for SDE &amp; Full-Stack Roles</span>
+              <span className="text-white/20">•</span>
+              <span className="font-mono text-primary">Chennai, IN</span>
+            </div>
+
+            {/* Display Headline */}
+            <div className="space-y-4">
+              <h1 className="text-4xl sm:text-6xl lg:text-[4.25rem] font-bold tracking-tight leading-[1.05]">
+                <span className="block text-foreground">Hi, I&apos;m</span>
+                <span className="block gradient-text">Sanjay R.</span>
               </h1>
-            </motion.div>
-
-            <motion.div variants={itemVariants}>
-              <p className="text-xl md:text-2xl text-muted-foreground leading-relaxed">
-                Full-Stack Developer & Creative Technologist
+              <p className="text-xl sm:text-2xl font-medium text-foreground/90 font-display">
+                Full-Stack Developer &amp; Creative Technologist
               </p>
-            </motion.div>
-
-            <motion.div variants={itemVariants}>
-              <p className="text-lg text-muted-foreground max-w-2xl leading-relaxed">
-                I craft exceptional digital experiences through innovative web development,
-                combining cutting-edge technology with stunning design to bring ideas to life.
+              <p className="text-base sm:text-lg text-muted-foreground max-w-[58ch] leading-relaxed">
+                I design and engineer resilient, fast web products — blending full-stack architecture,
+                real-time interactivity, and crisp interface craft.
               </p>
-            </motion.div>
+            </div>
 
-            <motion.div variants={itemVariants} className="flex flex-wrap gap-4">
+            {/* Primary & Secondary CTA Row */}
+            <div className="flex flex-wrap items-center gap-3.5 pt-1">
               <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+                type="button"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                onClick={() => navigate('/projects')}
+                className="inline-flex items-center gap-2 rounded-2xl bg-primary px-7 py-3.5 text-sm sm:text-base font-semibold text-primary-foreground shadow-lg shadow-primary/25 hover:opacity-95 transition-all cursor-pointer"
+              >
+                <span>Explore My Work</span>
+                <ArrowRight className="w-4 h-4" aria-hidden="true" />
+              </motion.button>
+
+              <motion.button
+                type="button"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
                 onClick={() => navigate('/contact')}
                 onMouseEnter={() => setIsHovered(true)}
                 onMouseLeave={() => setIsHovered(false)}
-                className="handshake-btn relative overflow-hidden flex items-center justify-center gap-2"
+                className="inline-flex items-center gap-2 rounded-2xl glass-effect px-6 py-3.5 text-sm sm:text-base font-semibold text-foreground hover:bg-white/[0.08] transition-all cursor-pointer"
               >
-                {/* Button Text */}
-                <span>Let's Work Together</span>
-
-                {/* Handshake Icon - Always present, opacity animated */}
-                <motion.div
-                  animate={{
-                    opacity: isHovered ? 1 : 0,
-                    scale: isHovered ? 1 : 0.5,
-                    rotate: isHovered ? 0 : 45
-                  }}
-                  transition={{ duration: 0.3, ease: 'easeOut' }}
-                  className="w-6 h-6"
-                  style={{ width: isHovered ? 24 : 0, marginLeft: isHovered ? 0 : -8 }}
-                >
-                  <Handshake className="w-6 h-6" />
-                </motion.div>
+                <span>Let&apos;s Work Together</span>
+                <Handshake
+                  className={`w-4 h-4 text-primary transition-transform duration-200 ${
+                    isHovered ? 'rotate-0 scale-110' : '-rotate-12 opacity-80'
+                  }`}
+                  aria-hidden="true"
+                />
               </motion.button>
+            </div>
 
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={() => navigate('/projects')}
-                className="px-8 py-4 glass-effect rounded-2xl font-semibold text-lg hover:bg-white/10 transition-all duration-300"
-              >
-                View My Work
-              </motion.button>
-            </motion.div>
-
-            {/* Resume Buttons */}
-            <motion.div variants={itemVariants} className="flex flex-wrap gap-4">
-              <motion.a
+            {/* Compact Resume Utility Row */}
+            <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground pt-1">
+              <a
                 href="/resume.pdf"
                 download="SANJAY_R_Resume.pdf"
-                whileHover={{ scale: 1.05, boxShadow: '0 15px 30px rgba(0, 217, 255, 0.3)' }}
-                whileTap={{ scale: 0.95 }}
-                className="px-6 py-3 bg-gradient-to-r from-cyber-blue to-primary text-white rounded-xl font-semibold flex items-center gap-2 shadow-lg transition-all duration-300"
+                className="inline-flex items-center gap-1.5 font-medium text-foreground/85 hover:text-primary transition-colors py-1"
               >
-                <FileDown className="w-5 h-5" /> Download Resume
-              </motion.a>
-
-              <motion.a
+                <FileDown className="w-4 h-4 text-primary" aria-hidden="true" />
+                <span>Download Resume</span>
+              </a>
+              <span className="text-white/15">|</span>
+              <a
                 href="/resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                className="px-6 py-3 glass-effect rounded-xl font-semibold flex items-center gap-2 hover:bg-cyber-blue/20 hover:border-cyber-blue/50 transition-all duration-300"
+                className="inline-flex items-center gap-1.5 font-medium text-foreground/85 hover:text-primary transition-colors py-1"
               >
-                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" /><circle cx="12" cy="12" r="3" /></svg>
-                Preview Resume
-              </motion.a>
-            </motion.div>
+                <Eye className="w-4 h-4 text-primary" aria-hidden="true" />
+                <span>Preview CV</span>
+              </a>
+            </div>
 
-            {/* Stats */}
-            <motion.div variants={itemVariants} className="grid grid-cols-3 gap-8 pt-8">
-              <div className="text-center">
-                <motion.div
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  transition={{ delay: 1, type: 'spring' }}
-                  className="text-3xl font-bold gradient-text"
-                >
+            {/* Symmetrical 3-Column Metrics Strip */}
+            <div className="grid grid-cols-3 gap-4 sm:gap-8 pt-6 border-t border-white/[0.08] max-w-lg">
+              <div>
+                <div className="text-2xl sm:text-3xl font-bold font-display gradient-text tabular-nums">
                   10+
-                </motion.div>
-                <p className="text-muted-foreground">Projects</p>
+                </div>
+                <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">Shipped Projects</p>
               </div>
-
-              <div className="text-center">
-                <motion.div
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  transition={{ delay: 1.4, type: 'spring' }}
-                  className="text-3xl font-bold gradient-text"
-                >
-                  100%
-                </motion.div>
-                <p className="text-muted-foreground">Success</p>
+              <div>
+                <div className="text-2xl sm:text-3xl font-bold font-display gradient-text tabular-nums">
+                  3
+                </div>
+                <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">Live SaaS Apps</p>
               </div>
-            </motion.div>
+              <div>
+                <div className="text-2xl sm:text-3xl font-bold font-display gradient-text tabular-nums">
+                  169+
+                </div>
+                <p className="text-xs sm:text-sm text-muted-foreground mt-0.5">DSA Solved</p>
+              </div>
+            </div>
           </motion.div>
 
-          {/* Right side - 3D Scene */}
+          {/* Right column - Framed 3D Creative Studio Viewport */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
+            initial={{ opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, delay: 0.5 }}
-            className="h-96 lg:h-[600px] relative"
+            transition={{ duration: 0.45, delay: 0.1 }}
+            className="lg:col-span-5"
           >
-            <div className="absolute inset-0 bg-gradient-radial from-primary/20 via-transparent to-transparent rounded-full blur-3xl"></div>
-            <ThreeScene className="relative z-10" />
-          </motion.div>
-        </div>
+            <SpotlightCard className="p-2 surface-elevated">
+              <div className="relative h-[340px] sm:h-[420px] lg:h-[460px] rounded-[20px] overflow-hidden bg-background/50 border border-white/[0.06]">
+                {/* Ambient glow */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-radial from-primary/20 via-transparent to-transparent pointer-events-none"
+                />
+                <ThreeScene className="relative z-10" />
 
-        {/* Scroll indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 2 }}
-          className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
-        >
-          <motion.div
-            animate={{ y: [0, 10, 0] }}
-            transition={{ repeat: Infinity, duration: 2 }}
-            className="w-6 h-10 border-2 border-primary rounded-full flex justify-center"
-          >
-            <motion.div
-              animate={{ y: [0, 12, 0] }}
-              transition={{ repeat: Infinity, duration: 2 }}
-              className="w-1 h-3 bg-primary rounded-full mt-2"
-            />
+                {/* Top Viewport Metadata */}
+                <div className="pointer-events-none absolute top-3.5 left-3.5 right-3.5 flex items-center justify-between text-[11px] font-mono text-muted-foreground">
+                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-background/75 backdrop-blur-md border border-white/10 px-2.5 py-1">
+                    <Terminal className="w-3 h-3 text-primary" aria-hidden="true" />
+                    <span>THREE.JS // INTERACTIVE</span>
+                  </span>
+                  <span className="rounded-lg bg-background/75 backdrop-blur-md border border-white/10 px-2.5 py-1 text-emerald-400">
+                    DRAG TO ORBIT
+                  </span>
+                </div>
+              </div>
+            </SpotlightCard>
           </motion.div>
-        </motion.div>
+        </section>
+
+        {/* ================= SELECTED FEATURED WORK ================= */}
+        <section aria-label="Selected Featured Work" className="space-y-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-2">
+              <p className="text-xs font-mono uppercase tracking-widest text-primary">Selected Work</p>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+                Flagship Production Builds
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate('/projects')}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline cursor-pointer self-start sm:self-auto"
+            >
+              <span>View all 10 projects</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {featuredHighlights.map((item) => (
+              <SpotlightCard key={item.title} className="flex flex-col justify-between p-4">
+                <div className="space-y-4">
+                  <div
+                    onClick={() => navigate('/projects')}
+                    className="relative aspect-[16/10] rounded-2xl overflow-hidden border border-white/10 bg-background/40 cursor-pointer group"
+                  >
+                    <img
+                      src={item.image}
+                      alt={`${item.title} interface preview`}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                    />
+                    <span className="absolute top-2.5 left-2.5 rounded-full bg-background/80 backdrop-blur-md border border-white/10 px-2.5 py-0.5 text-[11px] font-medium text-primary">
+                      {item.tag}
+                    </span>
+                  </div>
+
+                  <div className="space-y-2 px-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="text-xl font-bold">{item.title}</h3>
+                      <a
+                        href={item.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Open ${item.title} live deployment`}
+                        className="p-1.5 rounded-lg hover:bg-white/10 text-muted-foreground hover:text-primary transition-colors"
+                      >
+                        <ExternalLink className="w-4 h-4" />
+                      </a>
+                    </div>
+                    <p className="text-sm text-muted-foreground leading-relaxed line-clamp-2">
+                      {item.summary}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="pt-4 mt-4 border-t border-white/[0.06] px-1 flex flex-wrap gap-1.5">
+                  {item.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2.5 py-0.5 rounded-full bg-white/[0.05] border border-white/[0.08] text-[11px] font-medium text-muted-foreground"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </SpotlightCard>
+            ))}
+          </div>
+        </section>
+
+        {/* ================= CORE CAPABILITIES BENTO ================= */}
+        <section aria-label="Core Capabilities" className="space-y-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-2">
+              <p className="text-xs font-mono uppercase tracking-widest text-primary">Capabilities</p>
+              <h2 className="text-3xl sm:text-4xl font-bold tracking-tight">
+                How I Build Software
+              </h2>
+            </div>
+            <button
+              type="button"
+              onClick={() => navigate('/skills')}
+              className="inline-flex items-center gap-1.5 text-sm font-semibold text-primary hover:underline cursor-pointer self-start sm:self-auto"
+            >
+              <span>Skills &amp; Certifications</span>
+              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {capabilities.map((cap) => {
+              const Icon = cap.icon;
+              return (
+                <SpotlightCard key={cap.title} className="p-6 space-y-4">
+                  <div className="w-11 h-11 rounded-2xl bg-primary/15 border border-primary/25 flex items-center justify-center text-primary">
+                    <Icon className="w-5 h-5" aria-hidden="true" />
+                  </div>
+                  <h3 className="text-lg font-bold">{cap.title}</h3>
+                  <p className="text-sm text-muted-foreground leading-relaxed">{cap.description}</p>
+                </SpotlightCard>
+              );
+            })}
+          </div>
+        </section>
       </div>
     </div>
   );

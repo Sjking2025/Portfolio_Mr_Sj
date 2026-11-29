@@ -1,147 +1,202 @@
-
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLocation, useNavigate } from 'react-router-dom';
-import { Home, User, Rocket, Zap, FileText, Code2, Mail } from 'lucide-react';
+import { Home, User, Rocket, Zap, FileText, Code2, Mail, Search, X, Menu } from 'lucide-react';
 
-const Navigation = () => {
+interface NavigationProps {
+  onOpenCommandPalette?: () => void;
+}
+
+const Navigation: React.FC<NavigationProps> = ({ onOpenCommandPalette }) => {
   const [isOpen, setIsOpen] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
 
   const navItems = [
-    { name: 'Home', path: '/', icon: <Home size={18} /> },
-    { name: 'About', path: '/about', icon: <User size={18} /> },
-    { name: 'Projects', path: '/projects', icon: <Rocket size={18} /> },
-    { name: 'Skills', path: '/skills', icon: <Zap size={18} /> },
-    { name: 'Articles', path: '/articles', icon: <FileText size={18} /> },
-    { name: 'Profiles', path: '/profiles', icon: <Code2 size={18} /> },
-    { name: 'Contact', path: '/contact', icon: <Mail size={18} /> },
+    { name: 'Home', path: '/', icon: Home },
+    { name: 'About', path: '/about', icon: User },
+    { name: 'Projects', path: '/projects', icon: Rocket },
+    { name: 'Skills', path: '/skills', icon: Zap },
+    { name: 'Articles', path: '/articles', icon: FileText },
+    { name: 'Profiles', path: '/profiles', icon: Code2 },
+    { name: 'Contact', path: '/contact', icon: Mail },
   ];
 
   const handleNavigation = (path: string) => {
     navigate(path);
     setIsOpen(false);
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
 
   return (
     <>
-      {/* Desktop Navigation */}
-      <motion.nav
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        className="fixed top-0 left-0 right-0 z-50 hidden md:block"
+      {/* Desktop Floating Pill Dock */}
+      <motion.header
+        initial={{ y: -40, opacity: 0 }}
+        animate={{ y: 0, opacity: 1 }}
+        transition={{ duration: 0.35, ease: 'easeOut' }}
+        className="fixed top-4 left-1/2 -translate-x-1/2 z-50 hidden md:block w-[calc(100%-2rem)] max-w-5xl"
       >
-        <div className="glass-effect m-4 rounded-2xl px-6 py-4">
-          <div className="flex items-center justify-between">
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              className="text-2xl font-bold gradient-text cursor-pointer"
-              onClick={() => handleNavigation('/')}
-            >
-              Portfolio
-            </motion.div>
+        <nav
+          aria-label="Primary navigation"
+          className="surface-elevated rounded-2xl px-4 py-2.5 flex items-center justify-between gap-4"
+        >
+          {/* Brand Monogram */}
+          <button
+            type="button"
+            onClick={() => handleNavigation('/')}
+            aria-label="Sanjay R Portfolio Home"
+            className="flex items-center gap-2.5 px-2 py-1 rounded-xl hover:bg-white/5 transition-colors cursor-pointer shrink-0"
+          >
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/15 border border-primary/30 font-display text-sm font-bold text-primary">
+              SR
+            </span>
+            <span className="font-display text-sm font-bold tracking-tight text-foreground hidden lg:inline">
+              Sanjay<span className="text-primary">.</span>
+            </span>
+          </button>
 
-            <div className="flex space-x-1">
-              {navItems.map((item) => (
-                <motion.button
+          {/* Nav Links with Sliding Active Pill */}
+          <div className="flex items-center gap-1">
+            {navItems.map((item) => {
+              const Icon = item.icon;
+              const isActive = location.pathname === item.path;
+              return (
+                <button
                   key={item.path}
-                  whileHover={{ scale: 1.1 }}
-                  whileTap={{ scale: 0.95 }}
+                  type="button"
                   onClick={() => handleNavigation(item.path)}
-                  className={`px-4 py-2 rounded-xl transition-all duration-300 flex items-center gap-2 ${location.pathname === item.path
-                    ? 'bg-primary text-primary-foreground shadow-lg shadow-primary/25'
-                    : 'hover:bg-white/10 text-muted-foreground hover:text-foreground'
-                    }`}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`relative px-3.5 py-2 rounded-xl text-sm font-medium transition-colors duration-200 flex items-center gap-1.5 cursor-pointer ${
+                    isActive
+                      ? 'text-primary-foreground'
+                      : 'text-muted-foreground hover:text-foreground hover:bg-white/[0.06]'
+                  }`}
                 >
-                  {item.icon}
-                  {item.name}
-                </motion.button>
-              ))}
-            </div>
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active-pill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-xl bg-primary shadow-md shadow-primary/25 -z-10"
+                    />
+                  )}
+                  <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>{item.name}</span>
+                </button>
+              );
+            })}
           </div>
-        </div>
-      </motion.nav>
 
-      {/* Mobile Navigation */}
-      <motion.div
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        className="fixed top-0 left-0 right-0 z-50 md:hidden"
-      >
-        <div className="glass-effect m-4 rounded-2xl px-4 py-3">
-          <div className="flex items-center justify-between">
-            <motion.div
-              whileHover={{ scale: 1.05 }}
-              className="text-xl font-bold gradient-text cursor-pointer"
-              onClick={() => handleNavigation('/')}
+          {/* Command Palette Trigger */}
+          {onOpenCommandPalette && (
+            <button
+              type="button"
+              onClick={onOpenCommandPalette}
+              aria-label="Open quick search command palette"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-3 py-2 text-xs text-muted-foreground hover:text-foreground hover:border-white/20 hover:bg-white/[0.08] transition-all cursor-pointer shrink-0"
             >
-              Portfolio
-            </motion.div>
+              <Search className="w-3.5 h-3.5" aria-hidden="true" />
+              <span className="hidden lg:inline">Quick Jump</span>
+              <kbd className="rounded bg-white/10 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-foreground">
+                ⌘K
+              </kbd>
+            </button>
+          )}
+        </nav>
+      </motion.header>
 
-            <motion.button
-              whileTap={{ scale: 0.95 }}
+      {/* Mobile Navigation Header */}
+      <header className="fixed top-3 left-3 right-3 z-50 md:hidden">
+        <div className="surface-elevated rounded-2xl px-4 py-2.5 flex items-center justify-between">
+          <button
+            type="button"
+            onClick={() => handleNavigation('/')}
+            aria-label="Sanjay R Portfolio Home"
+            className="flex items-center gap-2.5 min-h-[44px] cursor-pointer"
+          >
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary/15 border border-primary/30 font-display text-sm font-bold text-primary">
+              SR
+            </span>
+            <span className="font-display text-base font-bold tracking-tight">
+              Sanjay<span className="text-primary">.</span>
+            </span>
+          </button>
+
+          <div className="flex items-center gap-2">
+            {onOpenCommandPalette && (
+              <button
+                type="button"
+                onClick={onOpenCommandPalette}
+                aria-label="Open quick search"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl border border-white/10 bg-white/5 text-muted-foreground hover:text-foreground transition-colors cursor-pointer"
+              >
+                <Search className="w-5 h-5" aria-hidden="true" />
+              </button>
+            )}
+            <button
+              type="button"
               onClick={() => setIsOpen(!isOpen)}
-              className="p-2 rounded-lg hover:bg-white/10 transition-colors"
+              aria-label={isOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={isOpen}
+              className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl border border-white/10 bg-white/5 text-foreground hover:bg-white/10 transition-colors cursor-pointer"
             >
-              <div className="w-6 h-6 flex flex-col justify-center space-y-1">
-                <motion.div
-                  animate={isOpen ? { rotate: 45, y: 8 } : { rotate: 0, y: 0 }}
-                  className="w-full h-0.5 bg-foreground origin-center"
-                />
-                <motion.div
-                  animate={isOpen ? { opacity: 0 } : { opacity: 1 }}
-                  className="w-full h-0.5 bg-foreground"
-                />
-                <motion.div
-                  animate={isOpen ? { rotate: -45, y: -8 } : { rotate: 0, y: 0 }}
-                  className="w-full h-0.5 bg-foreground origin-center"
-                />
-              </div>
-            </motion.button>
+              {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
           </div>
         </div>
-      </motion.div>
+      </header>
 
-      {/* Mobile Menu Overlay */}
+      {/* Mobile Drawer Overlay */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 bg-background/95 backdrop-blur-lg z-40 md:hidden"
+            transition={{ duration: 0.18 }}
+            className="fixed inset-0 bg-background/85 backdrop-blur-xl z-40 md:hidden"
             onClick={() => setIsOpen(false)}
           >
-            <motion.div
+            <motion.nav
+              aria-label="Mobile navigation"
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
-              transition={{ type: 'spring', damping: 20 }}
-              className="absolute right-0 top-0 h-full w-80 glass-effect p-6"
+              transition={{ type: 'spring', damping: 28, stiffness: 320 }}
+              className="absolute right-0 top-0 h-full w-72 surface-elevated border-l border-white/10 p-6 flex flex-col justify-between"
               onClick={(e) => e.stopPropagation()}
             >
-              <div className="mt-20 space-y-4">
-                {navItems.map((item, index) => (
-                  <motion.button
-                    key={item.path}
-                    initial={{ x: 50, opacity: 0 }}
-                    animate={{ x: 0, opacity: 1 }}
-                    transition={{ delay: index * 0.1 }}
-                    whileHover={{ scale: 1.05, x: 10 }}
-                    whileTap={{ scale: 0.95 }}
-                    onClick={() => handleNavigation(item.path)}
-                    className={`w-full text-left p-4 rounded-xl transition-all duration-300 flex items-center gap-3 ${location.pathname === item.path
-                      ? 'bg-primary text-primary-foreground shadow-lg shadow-primary/25'
-                      : 'hover:bg-white/10 text-muted-foreground hover:text-foreground'
+              <div className="mt-20 space-y-2">
+                {navItems.map((item) => {
+                  const Icon = item.icon;
+                  const isActive = location.pathname === item.path;
+                  return (
+                    <button
+                      key={item.path}
+                      type="button"
+                      onClick={() => handleNavigation(item.path)}
+                      aria-current={isActive ? 'page' : undefined}
+                      className={`w-full min-h-[48px] text-left px-4 py-3 rounded-xl transition-all duration-200 flex items-center gap-3 cursor-pointer ${
+                        isActive
+                          ? 'bg-primary text-primary-foreground shadow-md shadow-primary/25 font-semibold'
+                          : 'hover:bg-white/10 text-muted-foreground hover:text-foreground'
                       }`}
-                  >
-                    <span className="[&>svg]:w-6 [&>svg]:h-6">{item.icon}</span>
-                    <span className="text-lg font-medium">{item.name}</span>
-                  </motion.button>
-                ))}
+                    >
+                      <Icon className="w-5 h-5 shrink-0" aria-hidden="true" />
+                      <span className="text-base">{item.name}</span>
+                    </button>
+                  );
+                })}
               </div>
-            </motion.div>
+
+              <div className="pt-6 border-t border-white/10 text-xs text-muted-foreground space-y-2">
+                <div className="flex items-center gap-2 text-emerald-400 font-medium">
+                  <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                  <span>Available for new projects</span>
+                </div>
+                <p className="font-mono">sanjayias91@gmail.com</p>
+              </div>
+            </motion.nav>
           </motion.div>
         )}
       </AnimatePresence>

@@ -1,11 +1,24 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Palette, Check, X } from 'lucide-react';
 import { useTheme } from '@/contexts/ThemeContext';
+import { useDemo } from '@/contexts/DemoContext';
 
 const ThemeSelector: React.FC = () => {
     const [isOpen, setIsOpen] = useState(false);
     const { currentTheme, setTheme, themes } = useTheme();
+    const { isDemoActive } = useDemo();
+
+    useEffect(() => {
+        if (!isOpen) return;
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (e.key === 'Escape') setIsOpen(false);
+        };
+        window.addEventListener('keydown', onKeyDown);
+        return () => window.removeEventListener('keydown', onKeyDown);
+    }, [isOpen]);
+
+    if (isDemoActive) return null;
 
     const handleThemeSelect = (themeId: string) => {
         setTheme(themeId);
@@ -16,19 +29,22 @@ const ThemeSelector: React.FC = () => {
         <>
             {/* Floating Theme Button */}
             <motion.button
+                type="button"
                 onClick={() => setIsOpen(!isOpen)}
-                className="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full glass-effect flex items-center justify-center shadow-lg hover:shadow-primary/25 transition-all duration-300 group"
-                whileHover={{ scale: 1.1 }}
+                className="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-2xl surface-elevated flex items-center justify-center shadow-lg hover:shadow-primary/25 transition-all duration-200 group cursor-pointer"
+                whileHover={{ scale: 1.06 }}
                 whileTap={{ scale: 0.95 }}
                 animate={{
                     boxShadow: isOpen
-                        ? `0 0 30px ${currentTheme.preview.primary}40`
-                        : `0 0 20px ${currentTheme.preview.primary}20`
+                        ? `0 0 24px ${currentTheme.preview.primary}45`
+                        : `0 8px 24px -6px rgba(0,0,0,0.5)`
                 }}
                 aria-label="Toggle theme selector"
+                aria-expanded={isOpen}
             >
                 <Palette
-                    className="w-6 h-6 text-primary transition-transform duration-300 group-hover:rotate-12"
+                    className="w-5 h-5 text-primary transition-transform duration-200 group-hover:rotate-12"
+                    aria-hidden="true"
                 />
             </motion.button>
 
@@ -41,29 +57,33 @@ const ThemeSelector: React.FC = () => {
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
+                            transition={{ duration: 0.15 }}
                             onClick={() => setIsOpen(false)}
                             className="fixed inset-0 z-40 bg-black/50 backdrop-blur-sm"
                         />
 
                         {/* Modal */}
                         <motion.div
-                            initial={{ opacity: 0, scale: 0.9, y: 20 }}
+                            role="dialog"
+                            aria-label="Theme color selector"
+                            initial={{ opacity: 0, scale: 0.94, y: 12 }}
                             animate={{ opacity: 1, scale: 1, y: 0 }}
-                            exit={{ opacity: 0, scale: 0.9, y: 20 }}
-                            transition={{ type: 'spring', damping: 25, stiffness: 300 }}
-                            className="fixed bottom-24 right-6 z-50 w-80 p-6 glass-effect rounded-2xl shadow-2xl"
+                            exit={{ opacity: 0, scale: 0.94, y: 12 }}
+                            transition={{ duration: 0.18, ease: 'easeOut' }}
+                            className="fixed bottom-22 right-6 z-50 w-80 p-6 surface-elevated rounded-2xl shadow-2xl"
+                            style={{ bottom: '5.5rem' }}
                         >
                             {/* Header */}
-                            <div className="flex items-center justify-between mb-6">
-                                <h3 className="text-lg font-bold gradient-text">Select Theme</h3>
-                                <motion.button
+                            <div className="flex items-center justify-between mb-5">
+                                <h3 className="text-base font-bold font-display gradient-text">Color Theme</h3>
+                                <button
+                                    type="button"
                                     onClick={() => setIsOpen(false)}
-                                    whileHover={{ scale: 1.1 }}
-                                    whileTap={{ scale: 0.9 }}
-                                    className="p-1 rounded-full hover:bg-white/10 transition-colors"
+                                    aria-label="Close theme selector"
+                                    className="p-1.5 rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
                                 >
-                                    <X className="w-5 h-5 text-muted-foreground" />
-                                </motion.button>
+                                    <X className="w-4 h-4 text-muted-foreground" />
+                                </button>
                             </div>
 
                             {/* Theme Grid */}
