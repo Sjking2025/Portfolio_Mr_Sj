@@ -1,170 +1,219 @@
-
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Rocket, Users, Zap } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import SpotlightCard from '../components/SpotlightCard';
+import GlassIcons from '../components/GlassIcons';
+import { Rocket, Users, Cpu, Sparkles, MapPin, ArrowRight, FileDown } from 'lucide-react';
 
 const About = () => {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.3,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 50 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.8 },
-    },
-  };
+  const navigate = useNavigate();
 
   const achievements = [
     {
-      title: "Full-Stack Mastery",
-      description: "Expert in React, Node.js, Python, and modern web technologies",
-      icon: <Rocket className="w-10 h-10 text-primary" />
+      title: 'Full-Stack Architecture',
+      description: 'End-to-end engineering with React, TypeScript, Node.js, Spring Boot, and PostgreSQL.',
+      icon: Rocket,
+      color: 'purple' as const,
     },
-
     {
-      title: "Team Leadership",
-      description: "Led development teams of 5+ developers on complex projects",
-      icon: <Users className="w-10 h-10 text-primary" />
+      title: 'Real-Time & AI Systems',
+      description: 'Building sub-millisecond Socket.IO arenas, NLP chatbots, and AI roadmap analyzers.',
+      icon: Cpu,
+      color: 'blue' as const,
     },
+    {
+      title: 'Team Leadership',
+      description: 'Led cross-functional engineering squads of 5+ developers from blueprint to deployment.',
+      icon: Users,
+      color: 'teal' as const,
+    },
+    {
+      title: 'UI/UX Craftsmanship',
+      description: 'Obsessed with 60fps micro-interactions, accessible contrast, and clean visual systems.',
+      icon: Sparkles,
+      color: 'pink' as const,
+    },
+  ];
 
+  const coreStack = [
+    'React 19',
+    'TypeScript',
+    'Node.js',
+    'Spring Boot',
+    'Python',
+    'PostgreSQL',
+    'MongoDB',
+    'Socket.IO',
+    'AWS',
+    'Docker',
   ];
 
   return (
-    <div className="min-h-screen px-4 pt-32 pb-16">
-      <div className="container mx-auto max-w-6xl">
+    <div className="min-h-screen px-4 pt-28 md:pt-36 pb-20">
+      <div className="container mx-auto max-w-6xl space-y-16">
+        {/* Header */}
         <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-          className="space-y-16"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.3 }}
+          className="text-center space-y-4 max-w-3xl mx-auto"
         >
-          {/* Header */}
-          <motion.div variants={itemVariants} className="text-center space-y-6">
-            <h1 className="text-5xl md:text-6xl font-bold">
-              <span className="gradient-text">About Me</span>
-            </h1>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Passionate developer with a mission to create digital experiences that inspire and innovate
-            </p>
-          </motion.div>
+          <p className="text-xs font-mono uppercase tracking-widest text-primary">Profile &amp; Story</p>
+          <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight">
+            <span className="gradient-text">About Me</span>
+          </h1>
+          <p className="text-lg text-muted-foreground leading-relaxed">
+            Passionate software engineer dedicated to building fast, thoughtful digital products that solve real-world problems.
+          </p>
+        </motion.div>
 
-          {/* Main content grid */}
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
-            {/* Left side - Image and personal info */}
-            <motion.div variants={itemVariants} className="space-y-8">
-              <div className="relative">
-                <motion.div
-                  whileHover={{ scale: 1.05 }}
-                  className="relative w-80 h-80 mx-auto lg:mx-0 rounded-3xl overflow-hidden glass-effect"
-                >
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary/30 to-transparent"></div>
-                  <img
-                    src="/profile.jpg"
-                    alt="Profile"
-                    className="w-full h-full object-cover "
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent"></div>
-                </motion.div>
-
-                {/* Floating elements */}
-                <motion.div
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                  className="absolute -top-4 -right-4 w-16 h-16 bg-primary/20 rounded-full flex items-center justify-center"
-                >
-                  <Zap className="w-8 h-8 text-primary" />
-                </motion.div>
-              </div>
-
-              <div className="space-y-4 text-center lg:text-left">
-                <h2 className="text-3xl font-bold">SANJAY R</h2>
-                <p className="text-primary font-semibold">Full-Stack Developer</p>
-
-              </div>
-            </motion.div>
-
-            {/* Right side - Story */}
-            <motion.div variants={itemVariants} className="space-y-8">
-              <div className="space-y-6">
-                <h3 className="text-2xl font-bold">My Journey</h3>
-                <div className="space-y-4 text-muted-foreground leading-relaxed">
-                  <p>
-                    My journey into tech began with a simple curiosity about how websites work.
-                    What started as tinkering with HTML and CSS evolved into a deep passion for
-                    creating sophisticated web applications that solve real-world problems.
-                  </p>
-
-                  <p>
-                    Today, I specialize in building scalable web applications using React, Node.js,
-                    and modern cloud technologies. I believe in writing clean, maintainable code
-                    and creating intuitive user experiences that delight users.
-                  </p>
-
-                  <p>
-                    sharing knowledge through technical writing and
-                    mentoring junior developers.
-                  </p>
+        {/* Bento Bio + Story Grid */}
+        <div className="grid lg:grid-cols-12 gap-6 items-stretch">
+          {/* Identity Card */}
+          <SpotlightCard className="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div className="space-y-6">
+              <div className="relative w-full aspect-square max-w-[280px] mx-auto rounded-3xl overflow-hidden border border-white/10">
+                <img
+                  src="/profile.jpg"
+                  alt="Sanjay R portrait"
+                  className="w-full h-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
+                <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between rounded-xl bg-background/80 backdrop-blur-md border border-white/10 px-3 py-2 text-xs">
+                  <span className="flex items-center gap-1.5 text-emerald-400 font-medium">
+                    <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+                    Available
+                  </span>
+                  <span className="flex items-center gap-1 text-muted-foreground">
+                    <MapPin className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
+                    Chennai, IN
+                  </span>
                 </div>
               </div>
 
-              <div className="flex flex-wrap gap-3">
-                {['React', 'TypeScript', 'Node.js', 'Python', 'AWS', 'Docker'].map((tech) => (
-                  <motion.span
+              <div className="text-center space-y-1.5">
+                <h2 className="text-2xl font-bold tracking-tight">SANJAY R</h2>
+                <p className="text-sm font-medium text-primary">
+                  Full-Stack Developer &amp; Creative Technologist
+                </p>
+                <p className="text-xs text-muted-foreground font-mono">
+                  Final-Year CSE @ UCET • RKS INFOTECH
+                </p>
+              </div>
+            </div>
+
+            <a
+              href="/resume.pdf"
+              download="SANJAY_R_Resume.pdf"
+              className="w-full inline-flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.05] px-4 py-3 text-sm font-semibold hover:bg-white/[0.1] hover:border-primary/40 transition-all"
+            >
+              <FileDown className="w-4 h-4 text-primary" aria-hidden="true" />
+              <span>Download Full Resume</span>
+            </a>
+          </SpotlightCard>
+
+          {/* Journey & Stack Card */}
+          <SpotlightCard className="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between gap-8">
+            <div className="space-y-5">
+              <div className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-widest text-primary">
+                <span>Engineering Journey</span>
+              </div>
+              <h3 className="text-2xl sm:text-3xl font-bold tracking-tight">
+                From curiosity to shipping production platforms.
+              </h3>
+              <div className="space-y-4 text-muted-foreground leading-relaxed max-w-[65ch]">
+                <p>
+                  My journey into software engineering began with a simple curiosity about how websites work under the hood. What started as tinkering with HTML and CSS rapidly evolved into a deep focus on designing full-stack web applications that solve tangible problems.
+                </p>
+                <p>
+                  Today, I architect scalable platforms with React, TypeScript, Node.js, Spring Boot, and modern cloud infrastructure — from print-shop command centers with Razorpay reconciliation to millisecond-accurate WebSocket competition arenas.
+                </p>
+                <p>
+                  Beyond shipping production code, I enjoy sharing engineering insights through technical writing and mentoring fellow developers on clean architecture and interface craft.
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-3 pt-4 border-t border-white/[0.08]">
+              <p className="text-xs font-mono uppercase tracking-wider text-muted-foreground">
+                Core Technologies
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {coreStack.map((tech) => (
+                  <span
                     key={tech}
-                    whileHover={{ scale: 1.1 }}
-                    className="px-4 py-2 glass-effect rounded-full text-sm font-medium hover:bg-primary/20 transition-colors"
+                    className="px-3.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-xs font-medium text-foreground/90 hover:border-primary/40 hover:bg-primary/10 transition-colors"
                   >
                     {tech}
-                  </motion.span>
+                  </span>
                 ))}
               </div>
-            </motion.div>
+            </div>
+          </SpotlightCard>
+        </div>
+
+        {/* Key Pillars (4-column symmetrical grid) */}
+        <section aria-label="Key Strengths" className="space-y-8">
+          <div className="text-center space-y-2">
+            <p className="text-xs font-mono uppercase tracking-widest text-primary">What I Bring</p>
+            <h3 className="text-3xl font-bold tracking-tight">Core Engineering Pillars</h3>
           </div>
 
-          {/* Achievements */}
-          <motion.div variants={itemVariants} className="space-y-12">
-            <h3 className="text-3xl font-bold text-center">Key Achievements</h3>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {achievements.map((achievement, index) => (
-                <motion.div
-                  key={achievement.title}
-                  initial={{ opacity: 0, y: 50 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.2 * index, duration: 0.6 }}
-                  whileHover={{ scale: 1.05, y: -10 }}
-                  className="glass-effect p-6 rounded-2xl text-center space-y-4 hover-lift"
-                >
-                  <div className="text-4xl">{achievement.icon}</div>
-                  <h4 className="text-lg font-semibold">{achievement.title}</h4>
-                  <p className="text-sm text-muted-foreground leading-relaxed">
-                    {achievement.description}
-                  </p>
-                </motion.div>
-              ))}
-            </div>
-          </motion.div>
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {achievements.map((achievement) => {
+              const Icon = achievement.icon;
+              return (
+                <SpotlightCard key={achievement.title} className="p-6 space-y-5">
+                  <div className="pt-1 pl-1">
+                    <GlassIcons
+                      size={48}
+                      gap={0}
+                      columns={1}
+                      labels="none"
+                      plate="tilt"
+                      hover="lift"
+                      className="!m-0 shrink-0"
+                      items={[{ icon: <Icon />, color: achievement.color, label: achievement.title }]}
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <h4 className="text-lg font-bold">{achievement.title}</h4>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {achievement.description}
+                    </p>
+                  </div>
+                </SpotlightCard>
+              );
+            })}
+          </div>
+        </section>
 
-          {/* Call to action */}
-          <motion.div variants={itemVariants} className="text-center space-y-6">
-            <h3 className="text-2xl font-bold">Let's Build Something Amazing Together</h3>
-            <motion.button
-              whileHover={{ scale: 1.05, boxShadow: '0 20px 40px rgba(139, 92, 246, 0.3)' }}
-              whileTap={{ scale: 0.95 }}
-              className="px-8 py-4 bg-primary text-primary-foreground rounded-2xl font-semibold shadow-lg shadow-primary/25 hover:shadow-primary/50 transition-all duration-300"
+        {/* Working CTA Card */}
+        <SpotlightCard className="p-8 sm:p-10 text-center space-y-6">
+          <h3 className="text-2xl sm:text-3xl font-bold tracking-tight">
+            Let&apos;s Build Something Exceptional Together
+          </h3>
+          <p className="text-muted-foreground max-w-xl mx-auto text-sm sm:text-base">
+            Have an ambitious product idea, an open engineering role, or a complex UI challenge? Let&apos;s connect.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <button
+              type="button"
+              onClick={() => navigate('/contact')}
+              className="inline-flex items-center gap-2 px-7 py-3.5 bg-primary text-primary-foreground rounded-2xl font-semibold shadow-lg shadow-primary/25 hover:opacity-95 transition-opacity cursor-pointer"
             >
-              Get In Touch
-            </motion.button>
-          </motion.div>
-        </motion.div>
+              <span>Get In Touch</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={() => navigate('/projects')}
+              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl border border-white/10 bg-white/5 font-semibold hover:bg-white/10 transition-colors cursor-pointer"
+            >
+              <span>Browse Projects</span>
+            </button>
+          </div>
+        </SpotlightCard>
       </div>
     </div>
   );

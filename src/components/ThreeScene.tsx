@@ -90,9 +90,9 @@ const ThreeScene = ({ className = '' }: { className?: string }) => {
         <pointLight position={[10, 10, 10]} intensity={0.8} />
         <pointLight position={[-10, -10, -10]} intensity={0.5} color="#8b5cf6" />
         
-        <AnimatedSphere position={[-2, 0, 0]} />
-        <AnimatedBox position={[0, 0, 0]} />
-        <AnimatedTorus position={[2, 0, 0]} />
+        <AnimatedSphere position={[-2.2, 0.9, -0.3]} />
+        <AnimatedBox position={[2.1, -1.0, -0.2]} />
+        <AnimatedTorus position={[2.2, 1.1, -0.4]} />
         
         <OrbitControls
           enableZoom={false}
